@@ -1,2 +1,12 @@
 *.idea
 cron.log
+
+# 运行时产物（不纳入版本控制）
+db_data/
+.ua/
+server/game/report_data/
+server/game/sessions/
+server/sessions/
+server/game/userlock/
+server/tmp/
+server/game/cron/uptroop
