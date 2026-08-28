@@ -442,19 +442,19 @@ function getHuangJinProgress($uid,$param)
 
 	if($type==0) //���
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from huangjin_progress where `group`=11000 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from huangjin_progress where `group`=11000 order by tid");
 	}
 	else if($type==1) //���ױ�
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from huangjin_progress where `group`=12000 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from huangjin_progress where `group`=12000 order by tid");
 	}
 	else if($type==2) //����گ
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from huangjin_progress where `group`=13000 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from huangjin_progress where `group`=13000 order by tid");
 	}
 	else if($type==3) //��Ʒ¼
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from huangjin_progress where `group`=14000 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from huangjin_progress where `group`=14000 order by tid");
 	}
 }
 function getDongZhuoProgress($uid,$param)
@@ -462,27 +462,27 @@ function getDongZhuoProgress($uid,$param)
 	$type=intval(array_shift($param));
 	if($type==0) 
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from dongzhuo_progress where `group`=15000 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from dongzhuo_progress where `group`=15000 order by tid");
 	}
 	else if($type==1) 
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from dongzhuo_progress where `group`=15100 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from dongzhuo_progress where `group`=15100 order by tid");
 	}
 	else if($type==2) 
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from dongzhuo_progress where `group`=15200 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from dongzhuo_progress where `group`=15200 order by tid");
 	}
 	else if($type==3) 
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from dongzhuo_progress where `group`=15300 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from dongzhuo_progress where `group`=15300 order by tid");
 	}
 	else if($type==4) 
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from dongzhuo_progress where `group`=15400 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from dongzhuo_progress where `group`=15400 order by tid");
 	}
 	else if($type==5) 
 	{
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from dongzhuo_progress where `group`=15500 order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from dongzhuo_progress where `group`=15500 order by tid");
 	}
 }
 function getBeiZhanLuoYangProgress($uid,$param)
@@ -492,7 +492,7 @@ function getBeiZhanLuoYangProgress($uid,$param)
 	if($type==0&&$unionid>0) 
 	{
 		initCurUnionBeiZhanLuoYangProgress($uid);
-		return sql_fetch_rows("select tid,name,maxvalue,curvalue,maxvalue-curvalue as remainvalue from luoyang_progress where union_id=$unionid order by tid");
+		return sql_fetch_rows("select tid,name,\`maxvalue\`,curvalue,\`maxvalue\`-curvalue as remainvalue from luoyang_progress where union_id=$unionid order by tid");
 	}else{
 		throw new Exception ($GLOBALS['rankfunc']['uniontask']);
 	}
@@ -504,7 +504,7 @@ function initCurUnionBeiZhanLuoYangProgress($uid){
 		$task=sql_fetch_one("select * from cfg_task where id=$tid limit 1");
 		$sql="select count from cfg_task_goal where sort=203 and type=$tid";
 		$taskMax=sql_fetch_one_cell($sql);
-		sql_query("insert into luoyang_progress(union_id,tid,maxvalue,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',0,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue");
+		sql_query("insert into luoyang_progress(union_id,tid,\`maxvalue\`,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',0,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue");
 	}
 		
 }

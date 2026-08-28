@@ -1672,7 +1672,7 @@ function triggerHuangJinCityTask()
 }
 function addHuangJinProgress($uid,$tid,$count)
 {
-	sql_query("update huangjin_progress set curvalue=LEAST(maxvalue,curvalue+$count) where tid='$tid'");
+	sql_query("update huangjin_progress set curvalue=LEAST(\`maxvalue\`,curvalue+$count) where tid='$tid'");
     sql_query("insert into log_task_epic (uid,tid,count,time) values ($uid,$tid,$count,unix_timestamp())");
     //成就系统：：史诗任务
     $total=sql_fetch_one_cell("select sum(count) from log_task_epic where uid=$uid");
@@ -1684,7 +1684,7 @@ function addHuangJinProgress($uid,$tid,$count)
 }
 function addDongZhuoProgress($uid,$tid,$count)
 {
-	sql_query("update dongzhuo_progress set curvalue=LEAST(maxvalue,curvalue+$count) where tid='$tid'");
+	sql_query("update dongzhuo_progress set curvalue=LEAST(\`maxvalue\`,curvalue+$count) where tid='$tid'");
     sql_query("insert into log_task_epic (uid,tid,count,time) values ($uid,$tid,$count,unix_timestamp())");
     //成就系统：：史诗任务
 	$total=sql_fetch_one_cell("select sum(count) from log_task_epic where uid=$uid");
@@ -1848,7 +1848,7 @@ function getReward($uid,$param)
     $cid = sql_fetch_one_cell("select lastcid from sys_user where uid='$uid'");   
     if($tid>=112001&&$tid<=112004){
     		$union_id=sql_fetch_one_cell("select union_id from sys_user where uid='$uid'");
-   			$progress=sql_fetch_one("select maxvalue,curvalue from luoyang_progress where tid='$tid' and union_id=$union_id");
+   			$progress=sql_fetch_one("select \`maxvalue\`,curvalue from luoyang_progress where tid='$tid' and union_id=$union_id");
    			if(!empty($progress)){
 			   	if($progress['curvalue']>=$progress['maxvalue'])
 			   	{
@@ -1891,7 +1891,7 @@ if($tid == 216){//伍长 发激活邮箱信件
     }
     else if ($tid>11000&&$tid<15000) //黄巾军史诗捐献任务
     {
-    	$progress=sql_fetch_one("select maxvalue,curvalue from huangjin_progress where tid='$tid'");
+    	$progress=sql_fetch_one("select \`maxvalue\`,curvalue from huangjin_progress where tid='$tid'");
     	if($progress['curvalue']>=$progress['maxvalue'])
     	{
         	//sql_query("update sys_user_task set state=1 where uid='$uid' and tid='$tid'");
@@ -1936,7 +1936,7 @@ if($tid == 216){//伍长 发激活邮箱信件
         if($progress['curvalue']>=$progress['maxvalue']-1)
         {
         	sql_query("update sys_user_task set state=1 where tid='$tid'");
-        	$unfinish=sql_fetch_one_cell("select count(*) from huangjin_progress where curvalue<maxvalue");
+        	$unfinish=sql_fetch_one_cell("select count(*) from huangjin_progress where curvalue<\`maxvalue\`");
         	if($unfinish==0)
         	{
         		sql_query("update mem_state set value=1 where state=5");        		
@@ -1970,7 +1970,7 @@ if($tid == 216){//伍长 发激活邮箱信件
         }
     }else if (($tid>15000&&$tid<16000)&&!($tid>=15505 and $tid<=15516)) //讨伐董卓史诗捐献任务
     {
-    	$progress=sql_fetch_one("select maxvalue,curvalue from dongzhuo_progress where tid='$tid'");
+    	$progress=sql_fetch_one("select \`maxvalue\`,curvalue from dongzhuo_progress where tid='$tid'");
     	if($progress['curvalue']>=$progress['maxvalue'])
     	{      
         	sql_query("update sys_user_task set state=1 where tid='$tid'");
@@ -1991,14 +1991,14 @@ if($tid == 216){//伍长 发激活邮箱信件
         if($progress['curvalue']>=$progress['maxvalue']-1)
         {
         	sql_query("update sys_user_task set state=1 where tid='$tid'");
-        	$unfinish=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<maxvalue");
+        	$unfinish=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<\`maxvalue\`");
         	if($unfinish==0)
         	{
         		finishDongZhuoTask();        	
         		dongzhuo2finish();	       
         		luoyangstart(); 	
         	}
-        	$unfinish1=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<maxvalue and `group`=15000");
+        	$unfinish1=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<\`maxvalue\` and `group`=15000");
         	$dongzhuovalue=sql_fetch_one_cell("select value from mem_state where state=7");
         	if($unfinish1==0&&$dongzhuovalue<2)//讨伐阉党之外还有任务没完成
         	{
@@ -2162,7 +2162,7 @@ if($tid == 216){//伍长 发激活邮箱信件
         		sql_query("update sys_user_goal set currentcount=0 where gid='$goal[id]' and uid=$uid");
 			}else if($goal['sort']==203){//
 				$union_id=sql_fetch_one_cell("select union_id from sys_user where uid=$uid");
-				sql_query("update luoyang_progress set curvalue=curvalue-maxvalue where tid='$goal[type]' and union_id=$union_id");
+				sql_query("update luoyang_progress set curvalue=curvalue-\`maxvalue\` where tid='$goal[type]' and union_id=$union_id");
 			}else{
 //				if($goal['sort']== 2 &&$goal['type']>110000&&$goal['type']<160000){//武魂的特殊扣除，依gid从低到高扣除
 //					$goal['type']=sql_fetch_one_cell("select gid from sys_goods where uid='$uid' and gid>='$goal[type]' and gid%10000=$goal[type]%10000 and count>0 order by gid limit 1");
@@ -2283,7 +2283,7 @@ function checkXianDiMiZhaoEnoughTask($uid){
 		if(empty($uniontasks)||$uniontasks<4){
 			return false;
 		}
-		$sql="select count(*) from luoyang_progress where union_id=$unionid and curvalue<maxvalue";
+		$sql="select count(*) from luoyang_progress where union_id=$unionid and curvalue<\`maxvalue\`";
 		$count=sql_fetch_one_cell($sql);//当前值都比最大值大了，当然就达到数量了了
 		if(empty($count)){
 			return true;
@@ -2298,7 +2298,7 @@ function recordUnionTask($uid,$goal){
 		$task=sql_fetch_one("select * from cfg_task where id=$tid");
 		$taskMax=getTaskMax($tid);
 		if(!empty($unionid)){
-			sql_query("insert into luoyang_progress(union_id,tid,maxvalue,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',1,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue+1");
+			sql_query("insert into luoyang_progress(union_id,tid,\`maxvalue\`,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',1,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue+1");
 		}
 	}
 }
@@ -2360,7 +2360,7 @@ function getMultiReward($uid,$param)
 	$cid = sql_fetch_one_cell("select lastcid from sys_user where uid='$uid'");
 	if (isHuangJinJuanXian($tid)) //黄巾军史诗捐献任务
     {
-    	$progress=sql_fetch_one("select maxvalue,curvalue from huangjin_progress where tid='$tid'");
+    	$progress=sql_fetch_one("select \`maxvalue\`,curvalue from huangjin_progress where tid='$tid'");
     	if($progress['curvalue']+$cnt>=$progress['maxvalue'])
     	{
         	throw new Exception($GLOBALS['getReward']['not_enough_remain']);
@@ -2401,7 +2401,7 @@ function getMultiReward($uid,$param)
         if($progress['curvalue']>=$progress['maxvalue']-$cnt)
         {
         	sql_query("update sys_user_task set state=1 where tid='$tid'");
-        	$unfinish=sql_fetch_one_cell("select count(*) from huangjin_progress where curvalue<maxvalue");
+        	$unfinish=sql_fetch_one_cell("select count(*) from huangjin_progress where curvalue<\`maxvalue\`");
         	if($unfinish==0)
         	{
         		sql_query("update mem_state set value=1 where state=5");
@@ -2436,7 +2436,7 @@ function getMultiReward($uid,$param)
     }
 	else if ($tid>15000&&$tid<16000&&!($tid>=15505 and $tid<=15516)) //讨伐董卓史诗捐献任务
     {
-    	$progress=sql_fetch_one("select maxvalue,curvalue from dongzhuo_progress where tid='$tid'");
+    	$progress=sql_fetch_one("select \`maxvalue\`,curvalue from dongzhuo_progress where tid='$tid'");
     	if($progress['curvalue']+$cnt>$progress['maxvalue'])
     	{
         	throw new Exception($GLOBALS['getReward']['not_enough_remain']);
@@ -2454,7 +2454,7 @@ function getMultiReward($uid,$param)
         if($progress['curvalue']>=$progress['maxvalue']-$cnt)
         {
         	sql_query("update sys_user_task set state=1 where tid='$tid'");
-        	$unfinish=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<maxvalue");
+        	$unfinish=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<\`maxvalue\`");
         	if($unfinish==0)
         	{
         		finishDongZhuoTask(); 
@@ -2462,7 +2462,7 @@ function getMultiReward($uid,$param)
         		luoyangstart();        		
         	}
         	
-        	$unfinish1=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<maxvalue and `group`=15000");
+        	$unfinish1=sql_fetch_one_cell("select count(*) from dongzhuo_progress where curvalue<\`maxvalue\` and `group`=15000");
         	$dongzhuovalue=sql_fetch_one_cell("select value from mem_state where state=7");
         	if($unfinish1==0&&$dongzhuovalue<2)//讨伐阉党之外还有任务没完成
         	{
@@ -2474,7 +2474,7 @@ function getMultiReward($uid,$param)
     }else if($tid>=112001&&$tid<=112004){//备战洛阳
 			/*$unionid=sql_fetch_one_cell("select union_id from sys_user where uid=$uid");
 			
-    		$progress=sql_fetch_one("select maxvalue,curvalue from luoyang_progress where tid='$tid' and union_id=$unionid");
+    		$progress=sql_fetch_one("select \`maxvalue\`,curvalue from luoyang_progress where tid='$tid' and union_id=$unionid");
 		   	
 			$task=sql_fetch_one("select * from cfg_task where id=$tid");
 			$taskMax=getTaskMax($tid);
@@ -2489,7 +2489,7 @@ function getMultiReward($uid,$param)
     			}
     		}
 			if(!empty($unionid)){
-				sql_query("insert into luoyang_progress(union_id,tid,maxvalue,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',$cnt,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue+$cnt");
+				sql_query("insert into luoyang_progress(union_id,tid,\`maxvalue\`,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',$cnt,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue+$cnt");
 			}
 			
         	$rewards = sql_fetch_rows("select * from cfg_task_reward where tid='$tid'");
@@ -2515,7 +2515,7 @@ function getMultiReward($uid,$param)
     }
     /*
 	if($tid>=112001&&$tid<=112004){
-			$progress=sql_fetch_one("select maxvalue,curvalue from luoyang_progress where tid='$tid'");
+			$progress=sql_fetch_one("select \`maxvalue\`,curvalue from luoyang_progress where tid='$tid'");
 		   	if($progress['curvalue']+$cnt>=$progress['maxvalue'])
 		   	{
 		       	throw new Exception($GLOBALS['getReward']['not_enough_remain']);
@@ -2524,7 +2524,7 @@ function getMultiReward($uid,$param)
 			$task=sql_fetch_one("select * from cfg_task where id=$tid");
 			$taskMax=getTaskMax($tid);
 			if(!empty($unionid)){
-				sql_query("insert into luoyang_progress(union_id,tid,maxvalue,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',1,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue+$cnt");
+				sql_query("insert into luoyang_progress(union_id,tid,\`maxvalue\`,curvalue,`group`,`name`) values('$unionid','$tid','$taskMax',1,'$task[group]','$task[name]') on duplicate key update  curvalue=curvalue+$cnt");
 			}
 	}
 */
@@ -2601,7 +2601,7 @@ function checkBeiZhanLuoYang($uid){//看洛阳里面的用户是不是可以捐�
 		if(empty($count0)){
 			return false;
 		}
-		$sql="select * from luoyang_progress where union_id=$unionid and curvalue<maxvalue";
+		$sql="select * from luoyang_progress where union_id=$unionid and curvalue<\`maxvalue\`";
 		$count=sql_fetch_rows($sql);//当前值都比最大值大了，当然就完成一次了
 		if(empty($count)){
 			return true;
@@ -2650,7 +2650,7 @@ function isBeiZhanLuoYangVisible($uid){
 	
 	$leadertask=sql_fetch_one_cell("select 1 from sys_user_task where uid=$leader and tid=112005 and state=0");//如果盟主有献帝密诏任务就不刷了
 	if(!empty($leadertask)){
-		$count = sql_fetch_one_cell("select count(*) from luoyang_progress where curvalue <maxvalue and union_id=$unionid");
+		$count = sql_fetch_one_cell("select count(*) from luoyang_progress where curvalue <\`maxvalue\` and union_id=$unionid");
 		if (!empty($count)) {
 			sql_query("update sys_user_task set state=1 where uid='$leader' and tid=112005");
 			return  true; //修在没有完成任务的情况下，盟主的任务也能看到的bug	

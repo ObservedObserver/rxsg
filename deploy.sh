@@ -1,0 +1,60 @@
+#!/bin/bash
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+SQL_SRC="/tmp/opencode/bloodwar.sql"
+SQL_EXPECTED=64134495
+NET="rxsg-net"
+
+# --- 1. database dump ---
+if [ ! -f "$SQL_SRC" ]; then
+  echo "ERROR: $SQL_SRC not found. Download it first:"
+  echo "  https://ghfast.top/https://raw.githubusercontent.com/lgren/rxsg/master/database/bloodwar.sql"
+  exit 1
+fi
+if [ "$(stat -c%s "$SQL_SRC")" -lt "$SQL_EXPECTED" ]; then
+  echo "ERROR: $SQL_SRC incomplete ($(stat -c%s "$SQL_SRC") / $SQL_EXPECTED bytes)."
+  exit 1
+fi
+echo "SQL dump ready."
+
+# --- 2. runtime dirs writable by container (www-data uid 33) ---
+mkdir -p server/sessions server/game/sessions db_data
+chmod -R 777 server/sessions server/game/sessions 2>/dev/null || true
+
+# --- 3. network + containers (raw docker, no compose) ---
+docker network create "$NET" >/dev/null 2>&1 || true
+
+echo "Building web image..."
+docker build -t rxsg-web .
+
+docker rm -f rxsg-web rxsg-db >/dev/null 2>&1 || true
+
+echo "Starting MySQL..."
+docker run -d --name rxsg-db --network "$NET" \
+  -e MYSQL_ROOT_PASSWORD=123456 -e MYSQL_DATABASE=bloodwar \
+  -v "$PWD/db_data:/var/lib/mysql" \
+  mysql:5.7 --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci \
+  --lower_case_table_names=1 --sql_mode=NO_ENGINE_SUBSTITUTION
+
+echo "Waiting for MySQL..."
+for i in $(seq 1 60); do
+  docker exec rxsg-db mysqladmin ping -uroot -p123456 --silent >/dev/null 2>&1 && break
+  sleep 3
+done
+
+echo "Starting web (port 8080)..."
+docker run -d --name rxsg-web --network "$NET" \
+  -e DB_HOST=rxsg-db \
+  -v "$PWD:/var/www/html" \
+  -p 8080:80 rxsg-web
+
+# --- 4. import database ---
+echo "Importing $SQL_SRC ..."
+docker exec -i rxsg-db mysql -uroot -p123456 --default-character-set=utf8mb4 bloodwar < "$SQL_SRC"
+
+tables=$(docker exec rxsg-db mysql -uroot -p123456 -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='bloodwar';" 2>/dev/null)
+echo "Done. bloodwar has $tables tables."
+echo "  Game:      http://localhost:8080/"
+echo "  GM admin:  http://localhost:8080/manage/"

@@ -9,7 +9,7 @@ define('db_persistent',1);
 define('db_RDBMS', 'mysql');
 define('db_Username', 'root');
 define('db_Password', '123456');
-define('db_Server', '127.0.0.1');
+define('db_Server', getenv('DB_HOST') ?: '127.0.0.1');
 define('db_Port', '3306');
 define('db_Database', 'bloodwar');
 

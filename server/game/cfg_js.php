@@ -1113,6 +1113,9 @@ function chose_hero($cid,$hid=0){
 	}
 	$sumRate=0;
 	$herocnt=$i;
+	if ($herocnt <= 0 || $ratesum <= 0) {
+		return isset($ret) ? $ret : array();
+	}
 	$rate=mt_rand(1,$ratesum);
 	for($i=0;$i<$herocnt;$i++)
 	{

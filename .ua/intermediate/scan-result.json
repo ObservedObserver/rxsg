@@ -1,0 +1,4517 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "0ef058b88e238ea86a2c8e85c9e89105e2b370610501f5ebea6804cf0ca7072f",
+  "files": [
+    {
+      "path": ".DS_Store",
+      "language": "unknown",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "AC_OETags.js",
+      "language": "javascript",
+      "sizeLines": 276,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/BandMain.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/BandServer.php",
+      "language": "php",
+      "sizeLines": 616,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/Banddb.php",
+      "language": "php",
+      "sizeLines": 77,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/Bandtitle.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/Banduser.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/Bandutils.php",
+      "language": "php",
+      "sizeLines": 152,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/HeroRank.php",
+      "language": "php",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/TradeFunction.php",
+      "language": "php",
+      "sizeLines": 206,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/TradeMain.css",
+      "language": "css",
+      "sizeLines": 9,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "BandServer/TradeMain.js",
+      "language": "javascript",
+      "sizeLines": 328,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/TradeMain.php",
+      "language": "php",
+      "sizeLines": 134,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/TradeMainback.php",
+      "language": "php",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/TradeMainn.php",
+      "language": "php",
+      "sizeLines": 422,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/bandlistdb.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/bandlistuser.php",
+      "language": "php",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/bandpopup.php",
+      "language": "php",
+      "sizeLines": 264,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/buyarmors.php",
+      "language": "php",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/buyheros.php",
+      "language": "php",
+      "sizeLines": 96,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/dbinc.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/displayarmors.php",
+      "language": "php",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/displaybuyarmors.php",
+      "language": "php",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/displayheros.php",
+      "language": "php",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/sellarmors.php",
+      "language": "php",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/sellheros.php",
+      "language": "php",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BandServer/updatearmors.php",
+      "language": "php",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "BloodWar.html",
+      "language": "html",
+      "sizeLines": 300,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "Master.css",
+      "language": "css",
+      "sizeLines": 67,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 1,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "bloodwar.js",
+      "language": "javascript",
+      "sizeLines": 252,
+      "fileCategory": "code"
+    },
+    {
+      "path": "charge51.php",
+      "language": "php",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "common2.css",
+      "language": "css",
+      "sizeLines": 954,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "composer.json",
+      "language": "json",
+      "sizeLines": 5,
+      "fileCategory": "config"
+    },
+    {
+      "path": "cronServer/otherCronServer/HeroExpr.php",
+      "language": "php",
+      "sizeLines": 893,
+      "fileCategory": "code"
+    },
+    {
+      "path": "encode.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "encrypt.php",
+      "language": "php",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "index.php",
+      "language": "php",
+      "sizeLines": 106,
+      "fileCategory": "code"
+    },
+    {
+      "path": "index_top.php",
+      "language": "php",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "lang_zh_CN.js",
+      "language": "javascript",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/admin/add_record.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/admin/find_cfg.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/addleft.php",
+      "language": "php",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/announce.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/deleteleft.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/deleteleftall.php",
+      "language": "php",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/deletemultifloat.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/deletemultifloatall.php",
+      "language": "php",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/insertfloat.php",
+      "language": "php",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/leftrolling.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/multifloat.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/multimail.php",
+      "language": "php",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/multiticket.php",
+      "language": "php",
+      "sizeLines": 91,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/send_mail_all.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/set_login_announce.php",
+      "language": "php",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/updatefloat.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/announce/updateleft.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/add_bullion.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/add_lijin.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/add_props_individual.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/application_bullion.php",
+      "language": "php",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/application_lijin.php",
+      "language": "php",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/apply_army.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/apply_army_import.php",
+      "language": "php",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/delete_hero.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/explode_ticket_content2.php",
+      "language": "php",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/getCityHerobyCid.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/getCityInfo.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/getExpbyLevel.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/getUserbyUid.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/get_heros.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/get_soldiers.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/get_users.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/get_users_by_passport.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/get_users_by_uid.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/gid_from_agt.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/hero_requestlist.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/multi_apply_props.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/name_from_cfg.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/props_list_by_name.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/props_list_by_passport.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/props_name_by_name_armors.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/props_name_by_name_goods.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/props_name_by_name_things.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/search_by_name.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/search_by_passport.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/search_by_uid.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/union_by_touid.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/application/union_infs_by_name.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_army.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_bullion.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_compensation.php",
+      "language": "php",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_hero.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_lijin.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_props_individual.php",
+      "language": "php",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_props_individual2.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_props_individual3.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_props_union.php",
+      "language": "php",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_props_union2.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_props_union3.php",
+      "language": "php",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_ticket.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/auditing/auditing_ticket_multi.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/add_props_individual_chibi.php",
+      "language": "php",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/add_user_gongxun.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/add_user_gongxun_chibi.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/add_user_gongxun_zl.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/add_user_score.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getActUser_9001.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getActUser_ChiBi.php",
+      "language": "php",
+      "sizeLines": 71,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getAttendUser_9001.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getAttendUser_ChiBi.php",
+      "language": "php",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getBattleDrop_ChiBi.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getBattlePVE_ChiBi.php",
+      "language": "php",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getBattleXunJi_9001.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getBuilding_ChiBi.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getConsumeProps_ChiBi.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getGongXun_ChiBi.php",
+      "language": "php",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getNewCity_ChiBi.php",
+      "language": "php",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getQuitUser_ChiBi.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getUserBattleInfo_9001.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getUserProps_9001.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/getUserProps_ChiBi.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_act_battle_user.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_add_battle_num.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_attend_user.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_battle_interval.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_battle_num.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_battle_user.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_integral_battle.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_open_battle.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_open_battle_time.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_time_add_user.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/get_user_chibi.php",
+      "language": "php",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/is_user_in_battle_chibi.php",
+      "language": "php",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/battle/search_props_chibi.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/Add_task.php",
+      "language": "php",
+      "sizeLines": 59,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/HeroBattleState.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/Shop_buy_cnt.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/accack_Position.php",
+      "language": "php",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/achivement_modify.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/achivement_modify_battle.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/add_achivement.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/add_lottery.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/addfriend.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/armor_call_back.php",
+      "language": "php",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/armor_call_back_repair.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/arms_frame.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/battle_block_army_repair.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/battle_block_repair.php",
+      "language": "php",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/battle_enter.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/callbackhero.php",
+      "language": "php",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/castellan_repair.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/city_defense.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/city_hero_attribute_repair.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/city_hero_level_repair.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/command_block_repair.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/doHeroBattleState.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/doHeroUserArmor.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/do_hero_stuck_city.php",
+      "language": "php",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/do_hero_stuck_field.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/do_science_technology.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/do_stuck_trading.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/empty_city.php",
+      "language": "php",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/field_hero_repair.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/general_head.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/get_hero_tasks.php",
+      "language": "php",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/get_user_achivement.php",
+      "language": "php",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/get_user_achivement_battle.php",
+      "language": "php",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/hero_armor_upload.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/hero_state.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/hero_stuck_city.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/hero_stuck_field.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/hero_tasks_modify.php",
+      "language": "php",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/huang_city_other_army_repair.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/king_following_repair.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/king_following_search.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/list_battle_block.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/list_city_hero.php",
+      "language": "php",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/list_city_hero_attribute.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/list_city_hero_level.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/recovery_building.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/recovery_technic.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/repair_double_hero.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/science_technology.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/search_field_hero.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_arms_frame.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_broken_building.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_broken_technic.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_building_task.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_city_defense.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_hero_armor_upload.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_refresh_technology.php",
+      "language": "php",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/bug_op/show_stuck_trading.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/config.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/config_test.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/data_interface.php",
+      "language": "php",
+      "sizeLines": 74,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/db.php",
+      "language": "php",
+      "sizeLines": 190,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/db_test.php",
+      "language": "php",
+      "sizeLines": 240,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/forbidlist.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/forbiduser.php",
+      "language": "php",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/renamecity.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/renameunion.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/renameuser.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/search_cityname.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/search_passport.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/search_unionname.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/search_username.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game/unforbiduser.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/add_honour.php",
+      "language": "php",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/add_huang_hero.php",
+      "language": "php",
+      "sizeLines": 151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/add_medal.php",
+      "language": "php",
+      "sizeLines": 113,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/add_prestige.php",
+      "language": "php",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/banedmail.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/callbackhero.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/change_city_owner.php",
+      "language": "php",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/chat.php",
+      "language": "php",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/chat_delete.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/chat_list.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/chat_word.php",
+      "language": "php",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/city_info.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/city_owned_find.php",
+      "language": "php",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/city_user_find.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/detaillook.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/empty_city.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/find_union_name.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/forbidlist.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/forbiduser.php",
+      "language": "php",
+      "sizeLines": 66,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/freeze_ip.php",
+      "language": "php",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/freeze_iplist.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/getActHero.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/get_achivement.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/get_battle_act.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/get_battle_info.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/get_rankbattle.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/get_rankunion.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/get_user_cities.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/get_user_technology.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/is_start.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/list_city_hero.php",
+      "language": "php",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/maxonline.php",
+      "language": "php",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/maxregister.php",
+      "language": "php",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/modify_user_technology.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/offlineuser.php",
+      "language": "php",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/recovery_building.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/recovery_technic.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/removeuser.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/renamecity.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/renameunion.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/renameuser.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/search_cityname.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/search_passport.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/search_unionname.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/search_username.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/setLockHero.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/setUserActHero.php",
+      "language": "php",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/set_battle_act.php",
+      "language": "php",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/set_battle_info.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/set_modify_act.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/shielding_word.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/show_baned_mail.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/show_broken_building.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/show_broken_technic.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/show_chat_word.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/start_server.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/summary.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/unforbiduser.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/unfreeze_ip.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/updatemaxonline.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/updatemaxregister.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/game_op/userorder.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/index.php",
+      "language": "php",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/index_sg.php",
+      "language": "php",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/battle_times.php",
+      "language": "php",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/battlefield.php",
+      "language": "php",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/cure_soldier.php",
+      "language": "php",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/del_mid.php",
+      "language": "php",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/delete_all.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/email_check.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_accuracy_union_infs.php",
+      "language": "php",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_accuracy_userlist.php",
+      "language": "php",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_achivement.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_armor_user_list.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_cfg_city_result_army.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_cities_captive.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_cities_lamster.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_cities_troops.php",
+      "language": "php",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_cities_wounded.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_city_building.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_city_heros.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_city_technic.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_gift_user_list.php",
+      "language": "php",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_good_city_buffer_list.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_good_user_buffer_list.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_good_user_list.php",
+      "language": "php",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_good_user_list_search.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_hero_armor.php",
+      "language": "php",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_hero_experience.php",
+      "language": "php",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_honour.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_modify_user.php",
+      "language": "php",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_modify_user_v2.php",
+      "language": "php",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_money_user_list.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_one_armor_user_list.php",
+      "language": "php",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_p_accuracy_userlist.php",
+      "language": "php",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_p_userlist.php",
+      "language": "php",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_select_data.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_things_user_list.php",
+      "language": "php",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_things_user_list_search.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_u_n_o_list.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_union_inf.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_union_infs.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_union_infs_by_id.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_union_pay.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_union_props.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_armor_combine_log.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_armor_strong_log.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_army.php",
+      "language": "php",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_battle_xunji.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_army.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_building.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_defence.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_defence_repair.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_field.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_hero.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_reparecity.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_cities_technic.php",
+      "language": "php",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_coins.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_field_troop.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_friends.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_goods.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_heros.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_honour.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_ip_list.php",
+      "language": "php",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_materials.php",
+      "language": "php",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_nobility.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_officepos.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_reports.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_show_report.php",
+      "language": "php",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_skillbook.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_skillbook_strong_log.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_technology.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_unionlist.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_user_userarmor.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_userlist.php",
+      "language": "php",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/get_userlist_by_name_id.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/honor_medal.php",
+      "language": "php",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/login_user.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/modify_user_technology.php",
+      "language": "php",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/online_time_search.php",
+      "language": "php",
+      "sizeLines": 139,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/pay_ranking.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/player.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/reset_user_code.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/setcaptive.php",
+      "language": "php",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/show_cities_building.php",
+      "language": "php",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/ticket_using.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/ticket_using_all.php",
+      "language": "php",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/union_money.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/update_union_name.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/update_user_name.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/inf/waigua_search.php",
+      "language": "php",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/ipconfig.php",
+      "language": "php",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/apply_campaign.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/auditing_campaign_multi.php",
+      "language": "php",
+      "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/auditing_campaign_multi_empty.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/auditing_campaign_submit.php",
+      "language": "php",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/campaign_manage.php",
+      "language": "php",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/campaign_manage_post.php",
+      "language": "php",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/campaign_reflash.php",
+      "language": "php",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/campaign_update.php",
+      "language": "php",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/check_campaign_multi.php",
+      "language": "php",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/check_server_campaign.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/default.php",
+      "language": "php",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/feth_campaign_lists.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/good_mdf.php",
+      "language": "php",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/input_campaign.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/input_campaign_insert.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/input_campaign_oriprice.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/old.rar",
+      "language": "rar",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/resume_all.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/show_campaign.php",
+      "language": "php",
+      "sizeLines": 9,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/show_campaign_lite.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/show_campaign_post.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/summary.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/mall_management/verify_campaign.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/market/day_data.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/active_user_count.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/active_user_count_test.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/arup.php",
+      "language": "php",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/day_pay_rate.php",
+      "language": "php",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/filling_money.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/imported_user.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/load_number.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/load_rewards.php",
+      "language": "php",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/new_reg_drain.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/new_reg_drain_rate.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/new_register.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/online_avg.php",
+      "language": "php",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/online_dayuser.php",
+      "language": "php",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/online_max.php",
+      "language": "php",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/pay_add_number.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/pay_away.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/pay_conversion.php",
+      "language": "php",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/pay_number.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/pay_rate.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/pay_times.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/player_drain1.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/player_drain3.php",
+      "language": "php",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/shop_log.php",
+      "language": "php",
+      "sizeLines": 77,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/show_log_by_findday.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/show_log_by_ymd.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/summary.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/online/summary_test.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/pay/day_all.php",
+      "language": "php",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/pay/detail.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/pay/websiteid.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/platform/info.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/product/day_data.php",
+      "language": "php",
+      "sizeLines": 202,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/product/product_data.php",
+      "language": "php",
+      "sizeLines": 443,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/product/props_config.php",
+      "language": "php",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/product/props_data.php",
+      "language": "php",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/product/shop_data.php",
+      "language": "php",
+      "sizeLines": 209,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/record_op/appl_bullion_record.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/record_op/auditing_bullion_record.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/record_op/compensation_record.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/record_op/props_individual_record.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/record_op/props_union_record.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/record_op/sysmail_record.php",
+      "language": "php",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/record_op/tickets_record.php",
+      "language": "php",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/battle_diff_distribution.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/bullion_detail.php",
+      "language": "php",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/city_percent.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/day_battle.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/day_bullion.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/get_armor_exchange.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/get_armor_exchange_num.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/get_lottery.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/hero_percent.php",
+      "language": "php",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/metal_number.php",
+      "language": "php",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/pay_interval.php",
+      "language": "php",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/pay_statics.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/player_bullion.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/player_bullion_day.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/player_peerage.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/player_prestige.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/props_hoarding.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/props_using.php",
+      "language": "php",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/props_using_search.php",
+      "language": "php",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/search_props.php",
+      "language": "php",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/show_lottery.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/union_money_day.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/union_money_order.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/statistics/union_number_day.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yun/actuser.php",
+      "language": "php",
+      "sizeLines": 158,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/active_info.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/active_info_restore.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/bullion_info.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/bullion_info_restore.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/bullion_use_info.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/bullion_use_info_restore.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/city_number.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/day_data.php",
+      "language": "php",
+      "sizeLines": 427,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/month_data.php",
+      "language": "php",
+      "sizeLines": 191,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/new_reg.php",
+      "language": "php",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/new_reg_restore.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/online_avg.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/online_info.php",
+      "language": "php",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/online_info_restore.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/pay_num_restore.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/pay_reg.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/pay_reg_restore.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/reg_info.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/reg_info_restore.php",
+      "language": "php",
+      "sizeLines": 44,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/timely_data.php",
+      "language": "php",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "manage/yunying/week_data.php",
+      "language": "php",
+      "sizeLines": 194,
+      "fileCategory": "code"
+    },
+    {
+      "path": "pass.js",
+      "language": "javascript",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "redirect.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "refresh_swfpass.php",
+      "language": "php",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "robots.txt",
+      "language": "txt",
+      "sizeLines": 3,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "server/amfphp/DiscoveryService.php",
+      "language": "php",
+      "sizeLines": 147,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/app/Actions.php",
+      "language": "php",
+      "sizeLines": 252,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/app/BloodWarFilter.php",
+      "language": "php",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/app/Filters.php",
+      "language": "php",
+      "sizeLines": 211,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/app/Gateway.php",
+      "language": "php",
+      "sizeLines": 399,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/io/AMFBaseDeserializer.php",
+      "language": "php",
+      "sizeLines": 399,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/io/AMFBaseSerializer.php",
+      "language": "php",
+      "sizeLines": 326,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/io/AMFDeserializer.php",
+      "language": "php",
+      "sizeLines": 643,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/io/AMFSerializer.php",
+      "language": "php",
+      "sizeLines": 1047,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/readme.txt",
+      "language": "txt",
+      "sizeLines": 2,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "server/amfphp/core/amf/util/AMFObject.php",
+      "language": "php",
+      "sizeLines": 206,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/util/DateWrapper.php",
+      "language": "php",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/util/DescribeService.php",
+      "language": "php",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/util/PageAbleResult.php",
+      "language": "php",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/util/TraceHeader.php",
+      "language": "php",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/amf/util/WrapperClasses.php",
+      "language": "php",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/json/app/Actions.php",
+      "language": "php",
+      "sizeLines": 118,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/json/app/Gateway.php",
+      "language": "php",
+      "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/RecordSetAdapter.php",
+      "language": "php",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/adodbAdapter.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/doctrineAdapter.php",
+      "language": "php",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/fbsqlAdapter.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/informixAdapter.php",
+      "language": "php",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/mssqlAdapter.php",
+      "language": "php",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/mysqlAdapter.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/mysqliAdapter.php",
+      "language": "php",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/mysqliobjectAdapter.php",
+      "language": "php",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/oci8Adapter.php",
+      "language": "php",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/odbcAdapter.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/pdoAdapter.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/peardbAdapter.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/pgsqlAdapter.php",
+      "language": "php",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/plainrecordsetAdapter.php",
+      "language": "php",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/sqliteAdapter.php",
+      "language": "php",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/sqliteobjectAdapter.php",
+      "language": "php",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/zendrowAdapter.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/adapters/zendrowsetAdapter.php",
+      "language": "php",
+      "sizeLines": 39,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/app/BasicActions.php",
+      "language": "php",
+      "sizeLines": 186,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/app/BasicGateway.php",
+      "language": "php",
+      "sizeLines": 84,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/app/Constants.php",
+      "language": "php",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/app/Globals.php",
+      "language": "php",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/app/php4Executive.php",
+      "language": "php",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/app/php5Executive.php",
+      "language": "php",
+      "sizeLines": 161,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/exception/MessageException.php",
+      "language": "php",
+      "sizeLines": 109,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/exception/php4Exception.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/exception/php5Exception.php",
+      "language": "php",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/Authenticate.php",
+      "language": "php",
+      "sizeLines": 114,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/CharsetHandler.php",
+      "language": "php",
+      "sizeLines": 111,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/CompatPhp4.php",
+      "language": "php",
+      "sizeLines": 59,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/CompatPhp5.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/Headers.php",
+      "language": "php",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/JSON.php",
+      "language": "php",
+      "sizeLines": 644,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/MessageBody.php",
+      "language": "php",
+      "sizeLines": 143,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/MessageHeader.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/MethodTable.php",
+      "language": "php",
+      "sizeLines": 551,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/NetDebug.php",
+      "language": "php",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/shared/util/functions.php",
+      "language": "php",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/xmlrpc/app/Actions.php",
+      "language": "php",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/core/xmlrpc/app/Gateway.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/gateway.php",
+      "language": "php",
+      "sizeLines": 153,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/globals.php",
+      "language": "php",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/json.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/amfphp/xmlrpc.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/config/chathost.php",
+      "language": "php",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/config/db.php",
+      "language": "php",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/config/key.php",
+      "language": "php",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/config/key_constants.php",
+      "language": "php",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/config/shachang.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51SDK/51api_php5_restlib.php",
+      "language": "php",
+      "sizeLines": 506,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51SDK/appinclude.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51SDK/openapp_51.php",
+      "language": "php",
+      "sizeLines": 211,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51pay.php",
+      "language": "php",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51paysucc.php",
+      "language": "php",
+      "sizeLines": 93,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51send.php",
+      "language": "php",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51shipping.php",
+      "language": "php",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/51utils.php",
+      "language": "php",
+      "sizeLines": 216,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/AchivementFunc.php",
+      "language": "php",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ActFunc.php",
+      "language": "php",
+      "sizeLines": 408,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/AdultFunc.php",
+      "language": "php",
+      "sizeLines": 178,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ArmorFunc.php",
+      "language": "php",
+      "sizeLines": 1366,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/AssembleKuaFu.php",
+      "language": "php",
+      "sizeLines": 358,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BarnFunc.php",
+      "language": "php",
+      "sizeLines": 193,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BattleCommand.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BattleFunc.php",
+      "language": "php",
+      "sizeLines": 4529,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BattleNetCallBack.php",
+      "language": "php",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BattleNetFunc.php",
+      "language": "php",
+      "sizeLines": 117,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BattleNetGateway.php",
+      "language": "php",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BattleNetServices.php",
+      "language": "php",
+      "sizeLines": 646,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BufferFunc.php",
+      "language": "php",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/BuildingFunc.php",
+      "language": "php",
+      "sizeLines": 795,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ChibiNetFunc.php",
+      "language": "php",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/CityCommand.php",
+      "language": "php",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/CityFunc.php",
+      "language": "php",
+      "sizeLines": 1843,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/CityMergeFunc.php",
+      "language": "php",
+      "sizeLines": 384,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/Command.php",
+      "language": "php",
+      "sizeLines": 182,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ConfigInfo.php",
+      "language": "php",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/DataCenter.php",
+      "language": "php",
+      "sizeLines": 64,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/DataCenterStastic.php",
+      "language": "php",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/DefenceFunc.php",
+      "language": "php",
+      "sizeLines": 353,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/EquipmentFunc.php",
+      "language": "php",
+      "sizeLines": 1944,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ExternService.php",
+      "language": "php",
+      "sizeLines": 90,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/FriendFunc.php",
+      "language": "php",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetActivatedUsers.php",
+      "language": "php",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetCCU.php",
+      "language": "php",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetCoinRem.php",
+      "language": "php",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetSpendCoinInfo.php",
+      "language": "php",
+      "sizeLines": 159,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetTransferUsers.php",
+      "language": "php",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetUserLogin.php",
+      "language": "php",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetUserOnline.php",
+      "language": "php",
+      "sizeLines": 137,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetUserPay.php",
+      "language": "php",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetUsersOnlineCount.php",
+      "language": "php",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GetValidUsers.php",
+      "language": "php",
+      "sizeLines": 113,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GoodsFunc.php",
+      "language": "php",
+      "sizeLines": 5321,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GroundFunc.php",
+      "language": "php",
+      "sizeLines": 1608,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/GuideFunc.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/HeroExpr.php",
+      "language": "php",
+      "sizeLines": 1216,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/HeroExprinc.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/HeroFunc.php",
+      "language": "php",
+      "sizeLines": 2368,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/HeroSkillFunc.php",
+      "language": "php",
+      "sizeLines": 368,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/HotelFunc.php",
+      "language": "php",
+      "sizeLines": 2407,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/HttpClient.php",
+      "language": "php",
+      "sizeLines": 338,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/Login.php",
+      "language": "php",
+      "sizeLines": 509,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/LotteryFunc.php",
+      "language": "php",
+      "sizeLines": 679,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/LuoyangFunc.php",
+      "language": "php",
+      "sizeLines": 792,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/MailFunc.php",
+      "language": "php",
+      "sizeLines": 497,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/MarketFunc.php",
+      "language": "php",
+      "sizeLines": 597,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/MarrySystemFunc.php",
+      "language": "php",
+      "sizeLines": 718,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/NaoZhong.php",
+      "language": "php",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/OLdBattleCron.php",
+      "language": "php",
+      "sizeLines": 1712,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/OfficeFunc.php",
+      "language": "php",
+      "sizeLines": 232,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/OffloadArmor.php",
+      "language": "php",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/PKFunc.php",
+      "language": "php",
+      "sizeLines": 1406,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/RSA.php",
+      "language": "php",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/RankFunc.php",
+      "language": "php",
+      "sizeLines": 532,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ReportCron.php",
+      "language": "php",
+      "sizeLines": 1057,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ReportFunc.php",
+      "language": "php",
+      "sizeLines": 109,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/RewardFunc.php",
+      "language": "php",
+      "sizeLines": 143,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ShaChang.php",
+      "language": "php",
+      "sizeLines": 375,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ShaChangFunc.php",
+      "language": "php",
+      "sizeLines": 190,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/ShopFunc.php",
+      "language": "php",
+      "sizeLines": 460,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/SoldierFunc.php",
+      "language": "php",
+      "sizeLines": 721,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/StatFunc.php",
+      "language": "php",
+      "sizeLines": 193,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/StoreFunc.php",
+      "language": "php",
+      "sizeLines": 134,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/TaskFunc.php",
+      "language": "php",
+      "sizeLines": 2692,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/TaskFuncAdd.php",
+      "language": "php",
+      "sizeLines": 213,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/TechnicFunc.php",
+      "language": "php",
+      "sizeLines": 323,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/TrickFunc.php",
+      "language": "php",
+      "sizeLines": 990,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/TroopFunc.php",
+      "language": "php",
+      "sizeLines": 688,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/UnionFunc.php",
+      "language": "php",
+      "sizeLines": 2527,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/UserFunc.php",
+      "language": "php",
+      "sizeLines": 1209,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/UtilsExtend.php",
+      "language": "php",
+      "sizeLines": 1508,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/VipFunc.php",
+      "language": "php",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/WizardFunc.php",
+      "language": "php",
+      "sizeLines": 626,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/WorkShop.php",
+      "language": "php",
+      "sizeLines": 216,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/WorldFunc.php",
+      "language": "php",
+      "sizeLines": 1045,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/account_status.php",
+      "language": "php",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/activeuser.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/actpaygift.php",
+      "language": "php",
+      "sizeLines": 162,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/addPassport.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/AgentService.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/AgentServiceFactory.php",
+      "language": "php",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/BaseService.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/DefaultAgentService.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/implay/ImPlayService.php",
+      "language": "php",
+      "sizeLines": 126,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/Data.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/MailService.php",
+      "language": "php",
+      "sizeLines": 294,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/OfficialService.php",
+      "language": "php",
+      "sizeLines": 372,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/TimeInfoService.php",
+      "language": "php",
+      "sizeLines": 404,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/UnionService.php",
+      "language": "php",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/UserService.php",
+      "language": "php",
+      "sizeLines": 202,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/Verify.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/official/service_config.php",
+      "language": "php",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/agents/tongxuewang/TongxueService.php",
+      "language": "php",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/amfphp/DiscoveryService.php",
+      "language": "php",
+      "sizeLines": 147,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/autofortest.php",
+      "language": "php",
+      "sizeLines": 176,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/call_back_troops.php",
+      "language": "php",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/cfg_end.php",
+      "language": "php",
+      "sizeLines": 3,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/cfg_js.php",
+      "language": "php",
+      "sizeLines": 1842,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/checkuser.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/common.php",
+      "language": "php",
+      "sizeLines": 110,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/common_interface.php",
+      "language": "php",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/createrole.php",
+      "language": "php",
+      "sizeLines": 209,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/cron/log.txt",
+      "language": "txt",
+      "sizeLines": 441,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "server/game/cron/upTechnic",
+      "language": "unknown",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/cron/upbattle",
+      "language": "unknown",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/cron/upbuilding",
+      "language": "unknown",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/cron/upround",
+      "language": "unknown",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/cron/uptr111oop.txt",
+      "language": "txt",
+      "sizeLines": 0,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "server/game/cron/uptroop",
+      "language": "unknown",
+      "sizeLines": 0,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/dbinc.php",
+      "language": "php",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/decode.php",
+      "language": "php",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/forlogin.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/get91WanUserInfo.php",
+      "language": "php",
+      "sizeLines": 42,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/getMonthMoney.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/get_info.php",
+      "language": "php",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/global.php",
+      "language": "php",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/info.php",
+      "language": "php",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/interface.php",
+      "language": "php",
+      "sizeLines": 283,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/junzhu.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/lang.php",
+      "language": "php",
+      "sizeLines": 2690,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/lang_tw.php",
+      "language": "php",
+      "sizeLines": 1317,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/npc_armor_script_kjkjdfqeijioja.php",
+      "language": "php",
+      "sizeLines": 196,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/pass.php",
+      "language": "php",
+      "sizeLines": 50,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/12ha.php",
+      "language": "php",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/4399.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/adult.php",
+      "language": "php",
+      "sizeLines": 96,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/myrxsg.php",
+      "language": "php",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/passtype.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/renren.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/testPassport.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/其它类型的用户/12ha.php",
+      "language": "php",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/其它类型的用户/12ha_test.php",
+      "language": "php",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/其它类型的用户/adult.php",
+      "language": "php",
+      "sizeLines": 96,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/其它类型的用户/renren.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/passport/其它类型的用户/testPassport.php",
+      "language": "php",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/pay.php",
+      "language": "php",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/pay_gold.php",
+      "language": "php",
+      "sizeLines": 141,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/paygift.php",
+      "language": "php",
+      "sizeLines": 194,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/repair_xiuwei.php",
+      "language": "php",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/report.php",
+      "language": "php",
+      "sizeLines": 83,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/report0.php",
+      "language": "php",
+      "sizeLines": 170,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/report1.php",
+      "language": "php",
+      "sizeLines": 97,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/report_data/20150303/204.html",
+      "language": "html",
+      "sizeLines": 0,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/report_data/20150303/205.html",
+      "language": "html",
+      "sizeLines": 57,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/report_data/20150303/206.html",
+      "language": "html",
+      "sizeLines": 13,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/report_data/20150303/208.html",
+      "language": "html",
+      "sizeLines": 64,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/report_data/20150303/209.html",
+      "language": "html",
+      "sizeLines": 10,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/report_data/20150303/212.html",
+      "language": "html",
+      "sizeLines": 69,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/reporthead.html",
+      "language": "html",
+      "sizeLines": 86,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/reportroot.html",
+      "language": "html",
+      "sizeLines": 1,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/rexue-pay.php",
+      "language": "php",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/secret/SGCrypto.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/test.php",
+      "language": "php",
+      "sizeLines": 867,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/updateEH.php",
+      "language": "php",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/updateMap.php",
+      "language": "php",
+      "sizeLines": 253,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/utils.php",
+      "language": "php",
+      "sizeLines": 2500,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/utils/StringUtils.php",
+      "language": "php",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/utils/URLUtils.php",
+      "language": "php",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/xget_info_xof.php",
+      "language": "php",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/xiaonei/css/base.css",
+      "language": "css",
+      "sizeLines": 67,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/xiaonei/css/common.css",
+      "language": "css",
+      "sizeLines": 39,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/xiaonei/guid.class.php",
+      "language": "php",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/xiaonei/rexue-pay-failed.html",
+      "language": "html",
+      "sizeLines": 66,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "server/game/xiaonei/rexue-pay-success.php",
+      "language": "php",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/xiaonei/xiaonei-util.php",
+      "language": "php",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/xiaonei_create_js.php",
+      "language": "php",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/xiaonei_createrole.php",
+      "language": "php",
+      "sizeLines": 58,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/game/xrxget_info_xofrx.php",
+      "language": "php",
+      "sizeLines": 55,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/Cache/Lite.php",
+      "language": "php",
+      "sizeLines": 830,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/Cache/Lite/File.php",
+      "language": "php",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/Cache/Lite/Function.php",
+      "language": "php",
+      "sizeLines": 211,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/Cache/Lite/Output.php",
+      "language": "php",
+      "sizeLines": 72,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/DB.php",
+      "language": "php",
+      "sizeLines": 1507,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/DB/common.php",
+      "language": "php",
+      "sizeLines": 2262,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/DB/mysql.php",
+      "language": "php",
+      "sizeLines": 1051,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/PEAR.php",
+      "language": "php",
+      "sizeLines": 1097,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/curl.php",
+      "language": "php",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/database.php",
+      "language": "php",
+      "sizeLines": 1035,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/db_utils.php",
+      "language": "php",
+      "sizeLines": 132,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/httpUtils.php",
+      "language": "php",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "server/lib/mysql.php",
+      "language": "php",
+      "sizeLines": 183,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/Class/function_common.php",
+      "language": "php",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/Class/mysql_new_class.php",
+      "language": "php",
+      "sizeLines": 129,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/Config/Config.php",
+      "language": "php",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/Pin.php",
+      "language": "php",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/main.html",
+      "language": "html",
+      "sizeLines": 79,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "user/reg.php",
+      "language": "php",
+      "sizeLines": 208,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/xg_pwd.php",
+      "language": "php",
+      "sizeLines": 131,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/yz.php",
+      "language": "php",
+      "sizeLines": 142,
+      "fileCategory": "code"
+    },
+    {
+      "path": "user/zh_pwd.php",
+      "language": "php",
+      "sizeLines": 182,
+      "fileCategory": "code"
+    }
+  ],
+  "totalFiles": 748,
+  "filteredByIgnore": 204,
+  "estimatedComplexity": "very-large",
+  "stats": {
+    "filesScanned": 748,
+    "byCategory": {
+      "code": 726,
+      "markup": 16,
+      "docs": 5,
+      "config": 1
+    },
+    "byLanguage": {
+      "unknown": 6,
+      "javascript": 5,
+      "php": 714,
+      "css": 5,
+      "html": 11,
+      "markdown": 1,
+      "json": 1,
+      "rar": 1,
+      "txt": 4
+    }
+  }
+}

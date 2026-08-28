@@ -36,9 +36,9 @@ function getBlockData($uid,$param)
 	$result = array();
 	$result[] = $ret;
 	$result[] = $marks;
-	file_put_contents(dirname(__FILE__).'/getBlockData_sql.log',$str);
+	//file_put_contents(dirname(__FILE__).'/getBlockData_sql.log',$str);
 
-file_put_contents(dirname(__FILE__).'/getBlockData.log',var_export($result,true)."\n");
+//file_put_contents(dirname(__FILE__).'/getBlockData.log',var_export($result,true)."\n");
 
 	
 	return $result;
