@@ -3,13 +3,13 @@ set -euo pipefail
 
 cd "$(dirname "$0")"
 
-SQL_SRC="/tmp/opencode/bloodwar.sql"
+SQL_SRC="database/bloodwar.sql"
 SQL_EXPECTED=64134495
 NET="rxsg-net"
 
 # --- 1. database dump ---
 if [ ! -f "$SQL_SRC" ]; then
-  echo "ERROR: $SQL_SRC not found. Download it first:"
+  echo "ERROR: $SQL_SRC not found. Restore it from the git repo or download:"
   echo "  https://ghfast.top/https://raw.githubusercontent.com/lgren/rxsg/master/database/bloodwar.sql"
   exit 1
 fi
