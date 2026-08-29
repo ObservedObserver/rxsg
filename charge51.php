@@ -11,8 +11,8 @@ if(!isset($_SESSION)){
 		Header("HTTP/1.1 301 Moved Permanently");
 		Header("Location:charge51.php");
 	}
-	require_once("game/51SDK/appinclude.php");	
-	require_once("config/db.php");
+	require_once("server/game/51SDK/appinclude.php");
+	require_once("server/config/db.php");
 	if(empty($user51)){
 		exit("无法访问");
 	}
