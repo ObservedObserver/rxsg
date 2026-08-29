@@ -7,7 +7,7 @@ if ($loginType == 0)
 	$ret = file_get_contents($url);
 //	if($passport=='wolfdog003' || $passport=='ilovelate')
 //	{
-		file_put_contents("log.log",$url."||".$ret);
+		file_put_contents("/var/www/html/agents/log/12ha.log",$url."||".$ret,FILE_APPEND);
 //	}
 	if ($ret == "1")
 	{

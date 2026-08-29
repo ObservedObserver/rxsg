@@ -5,6 +5,12 @@
  * Loaded automatically via auto_prepend_file (see docker/php-shim.ini).
  */
 
+// Route all PHP error_log() output into a single place (agents/log/),
+// instead of scattering to /tmp or the container's stderr.
+if (!ini_get('error_log')) {
+    @ini_set('error_log', __DIR__ . '/agents/log/php_error.log');
+}
+
 if (!function_exists('mysql_connect')) {
 
     $GLOBALS['__mysql_compat_default_link'] = null;

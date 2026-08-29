@@ -12,5 +12,5 @@
 cd "$(dirname "$0")"
 exec 9>/tmp/rxsg_cron.lock
 if flock -n 9; then
-    docker exec -w /var/www/html/server/game rxsg-web php cfg_js.php >> "$(pwd)/logs/cron.log" 2>&1
+    docker exec -w /var/www/html/server/game rxsg-web php cfg_js.php >> "$(pwd)/agents/log/cron.log" 2>&1
 fi
