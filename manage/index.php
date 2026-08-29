@@ -8,7 +8,8 @@ require_once(dirname(MANAGE_ROOT_PATH) . "/server/lib/mysql.php");
 require_once(dirname(MANAGE_ROOT_PATH) . "/server/lib/DB.php");
 
 
-$ret = '';
+$ret = array();
+$json_format = (isset($_GET['format']) && $_GET['format'] == 'json');
 try{
     if(!in_array($_SERVER["REMOTE_ADDR"], $gm_admin_ips)){
         //throw new Exception('ip_error');
@@ -56,8 +57,16 @@ try{
         }
     }
 }catch(Exception $e){
-    echo strrev(base64_encode(gzencode(serialize($e->getMessage()))));
+    if($json_format){
+        echo json_encode(array('error' => $e->getMessage()));
+    }else{
+        echo strrev(base64_encode(gzencode(serialize($e->getMessage()))));
+    }
     exit;
 }
-echo strrev(base64_encode(gzencode(serialize($ret))));
+if($json_format){
+    echo json_encode($ret);
+}else{
+    echo strrev(base64_encode(gzencode(serialize($ret))));
+}
 ?>

@@ -1,9 +1,9 @@
 <?php
 	require_once("db.php");
 
-	$ret = '';
+	$ret = array();
 	try{
-	//	if ($_SERVER["REMOTE_ADDR"] != visit_ip)
+//	if ($_SERVER["REMOTE_ADDR"] != visit_ip)
 	//	{
 	//		throw new Exception('ip_error');
 	//	}
