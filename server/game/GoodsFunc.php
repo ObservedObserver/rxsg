@@ -2681,7 +2681,7 @@ function openTreasureBox($uid, $totalValue, $dropRate, $type) {
 			$ratesum += $goods ['rate'];
 			if ($rnd < $ratesum) {
 				$countmax = floor ( $totalValue / $goods ['value'] );
-				if ($goods ['rate'] <= 5) {
+				if ($goods ['rate'] <= 5 || $countmax < 2) {
 					$cnt = 1;
 				} else {
 					$cnt = mt_rand ( 1, ceil ( $countmax / 2 ) );
@@ -3081,7 +3081,7 @@ function openGemBox($uid, $mygid) {
 			$ratesum += $goods ['rate'];
 			if ($rnd < $ratesum) {
 				$countmax = floor ( $totalValue / $goods ['value'] );
-				if ($goods ['rate'] <= 5) {
+				if ($goods ['rate'] <= 5 || $countmax < 2) {
 					$cnt = 1;
 				} else {
 					$cnt = mt_rand ( 1, $countmax );

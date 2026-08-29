@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 SQL_SRC="database/bloodwar.sql"
-SQL_EXPECTED=59707981
+SQL_EXPECTED=59806933
 NET="rxsg-net"
 
 # --- 1. database dump ---
@@ -58,3 +58,33 @@ tables=$(docker exec rxsg-db mysql -uroot -p123456 -N -e "SELECT COUNT(*) FROM i
 echo "Done. bloodwar has $tables tables."
 echo "  Game:      http://localhost:8080/"
 echo "  GM admin:  http://localhost:8080/manage/"
+
+# --- 5. install game cron (every 5s, idempotent) ---
+# 自动写入/更新 crontab，避免迁移后遗忘。crontab 最小粒度是分钟，
+# 故用 12 条 "sleep 0..55" 条目实现每 5 秒触发一次 run_cron.sh。
+setup_cron() {
+  local project_dir="$1"
+  local marker="# --- rxsg cron (auto-managed by deploy.sh) ---"
+  local tmp
+  tmp="$(mktemp)"
+
+  # 清除旧式 rxsg 条目（旧 marker 块 / end marker / 无标记的 run_cron.sh 行），保证幂等
+  crontab -l 2>/dev/null | grep -v "rxsg cron" | grep -v "run_cron.sh" > "$tmp" || true
+
+  if ! grep -q "run_cron.sh" "$tmp"; then
+    {
+      echo "$marker"
+      for s in $(seq 0 5 55); do
+        echo "* * * * * sleep $s; $project_dir/run_cron.sh > /dev/null 2>&1"
+      done
+      echo "# --- end rxsg cron ---"
+    } >> "$tmp"
+    crontab "$tmp"
+    echo "Installed rxsg cron: run_cron.sh every 5s (12 triggers)."
+  else
+    echo "rxsg cron already present; skipped."
+  fi
+  rm -f "$tmp"
+}
+
+setup_cron "$PWD"
