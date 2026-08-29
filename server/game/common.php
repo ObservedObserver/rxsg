@@ -108,4 +108,29 @@
     define('WT_SWAMP',7);
        
     define('MAX_WORLD_TYPE',8); 
+
+// ==================== 游戏后台定时任务（请求驱动，替代系统级 cron） ====================
+// cfg_js.php 的定时逻辑（出征/战斗/科技/招兵/城防/运输/交易/史诗任务等）原先由系统级
+// cron 每 30 秒调用一次；现已融合进核心请求入口：任意请求到达时，距上次执行超过 30 秒
+// 即自动补跑一次，部署时无需再配置系统级 cron。
+// 防重入用 flock（并发请求只有第一个执行），节流用时间戳文件。
+function game_cron_tick(){
+	$dir=__DIR__;
+	$lock=@fopen($dir.'/cron/game_cron.lock','c');
+	if(!$lock) return;
+	if(!flock($lock,LOCK_EX|LOCK_NB)){fclose($lock);return;}
+	$last=(int)@file_get_contents($dir.'/cron/game_cron.time');
+	if(time()-$last>=30){
+		@file_put_contents($dir.'/cron/game_cron.time',time());
+		$oldcwd=getcwd();
+		@chdir($dir);
+		ob_start();
+		require_once $dir.'/cfg_js.php';
+		ob_end_clean();
+		@chdir($oldcwd);
+	}
+	flock($lock,LOCK_UN);
+	fclose($lock);
+}
+game_cron_tick();
 ?>

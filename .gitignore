@@ -10,3 +10,5 @@ server/sessions/
 server/game/userlock/
 server/tmp/
 server/game/cron/uptroop
+server/game/cron/*.lock
+server/game/cron/*.time

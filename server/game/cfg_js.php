@@ -39,9 +39,9 @@ function HandleTroop(){
 		$state=$row['state'];
 		$bid=$row['battlefieldid'];
 		if($bid==0){
-			$tempid=file_get_contents('cron/uptroop');
+			$tempid=file_get_contents(__DIR__.'/cron/uptroop');
 			if(($id*10+$state)==$tempid) continue;
-			else file_put_contents('cron/uptroop', $id.$state);
+			else file_put_contents(__DIR__.'/cron/uptroop', $id.$state);
 		}
 		$field=check_field_owner($targetcid);
 		$s_province=$field['province'];
@@ -407,7 +407,7 @@ function HandleTroop(){
 					case 4:{
 						 if(sql_check("select * from sys_troops where state='3' and targetcid='$targetcid' and `battleid`<>'$row[battleid]'")){
 							 sql_query("update sys_troops set state=2 where `id`='$id'");
-							 file_put_contents('cron/uptroop', $id."2");
+							 file_put_contents(__DIR__.'/cron/uptroop', $id."2");
 						    } else{
 							  if($type<4 && $field['uid']<1000) {$hascreat=checkSodier($field);}
 							  if($row['targettroopid']>0) 
