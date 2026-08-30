@@ -1,5 +1,5 @@
 <?php
-	//玩家列表（分页，按uid升序）
+	//玩家列表（分页，按uid升序，包含删号状态玩家）
 	//参数列表：
 	//page:页码(默认1)
 	//keyword:可选，君主名/通行证/uid 模糊搜索
@@ -11,7 +11,7 @@
 	$pagesize = 10;
 	$offset = ($page - 1) * $pagesize;
 
-	$where = "uid > 1000 and state <> 4";
+	$where = "uid > 1000";
 	if (!empty($keyword)) {
 		$keyword = trim($keyword);
 		if (is_numeric($keyword)) {
@@ -22,7 +22,7 @@
 	}
 
 	$total = intval(sql_fetch_one_cell("select count(*) from sys_user where $where"));
-	$list = sql_fetch_rows("select uid,name,passport,state,sex,money,gift,prestige,honour,regtime,lastcid,union_id from sys_user where $where order by uid asc limit $offset,$pagesize");
+	$list = sql_fetch_rows("select uid,name,passport,state,bak_state,sex,money,gift,prestige,honour,regtime,lastcid,union_id from sys_user where $where order by uid asc limit $offset,$pagesize");
 
 	$stateNames = array(0=>'正常',1=>'正常',3=>'新建待建城',4=>'删号',5=>'锁定');
 	foreach ($list as &$u) {

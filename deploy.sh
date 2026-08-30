@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 SQL_SRC="database/bloodwar.sql"
-SQL_EXPECTED=72287891
+SQL_EXPECTED=71010020
 NET="rxsg-net"
 
 # --- 1. database dump ---

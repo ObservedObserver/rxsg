@@ -362,16 +362,25 @@ async function loadUserList(page) {
   }
   let html = '<table><thead><tr><th>UID</th><th>君主名</th><th>通行证</th><th>状态</th><th>元宝</th><th>礼金</th><th>声望</th><th>注册时间</th><th>操作</th></tr></thead><tbody>';
   list.forEach(u => {
-    html += `<tr>
-      <td>${u.uid}</td><td>${u.name}</td><td>${u.passport}</td><td>${u.state_name || u.state}</td>
-      <td>${u.money}</td><td>${u.gift}</td><td>${u.prestige}</td><td>${u.regtime_text}</td>
-      <td>
+    const isDeleted = String(u.state) === '4';
+    const stateHtml = isDeleted
+      ? '<span style="color:#e5484d">删号</span>'
+      : (u.state_name || u.state);
+    let opsHtml = '';
+    if (isDeleted) {
+      opsHtml = `<button class="primary" style="padding:4px 10px;font-size:12px" onclick="restorePlayer(${u.uid},'${u.name}')">恢复</button>`;
+    } else {
+      opsHtml = `
         <button class="primary" style="padding:4px 10px;font-size:12px" onclick="openRechargeModal('${u.uid}','${u.name}')">充值</button>
         <button class="small" onclick="openPwdModal('${u.uid}','${u.name}')">改密</button>
         <button class="danger" onclick="deletePlayer(${u.uid},'${u.name}')">删除</button>
         <button class="danger" onclick="quickForbid('${u.uid}')">封禁</button>
-        <button class="small" onclick="quickUnforbid('${u.uid}')">解封</button>
-      </td>
+        <button class="small" onclick="quickUnforbid('${u.uid}')">解封</button>`;
+    }
+    html += `<tr>
+      <td>${u.uid}</td><td>${u.name}</td><td>${u.passport}</td><td>${stateHtml}</td>
+      <td>${u.money}</td><td>${u.gift}</td><td>${u.prestige}</td><td>${u.regtime_text}</td>
+      <td>${opsHtml}</td>
     </tr>`;
   });
   html += '</tbody></table>';
@@ -467,9 +476,9 @@ async function submitRecharge() {
   }
 }
 
-// ---------- 删除玩家 ----------
+// ---------- 删除/恢复玩家 ----------
 async function deletePlayer(uid, name) {
-  if (!confirm(`确定要删除玩家「${name}」(UID ${uid}) 吗？\n\n删除后将无法登录，此操作不可恢复！`)) return;
+  if (!confirm(`确定要删除玩家「${name}」(UID ${uid}) 吗？\n\n删除后将无法登录（软删号），可在玩家列表中恢复。`)) return;
   const msg = document.getElementById('player-msg');
   msg.className = 'msg';
   msg.textContent = '删除中...';
@@ -477,6 +486,22 @@ async function deletePlayer(uid, name) {
   if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
   const line = Array.isArray(data) ? (data[0] || '') : (data.error || JSON.stringify(data));
   if (/已删除/.test(line)) {
+    showMsg(msg, line, true);
+    loadUserList(currentPage);
+  } else {
+    showMsg(msg, line || JSON.stringify(data), false);
+  }
+}
+
+async function restorePlayer(uid, name) {
+  if (!confirm(`确定要恢复玩家「${name}」(UID ${uid}) 吗？\n\n恢复后可正常登录，登录密码将重置为 123456，可在恢复后修改。`)) return;
+  const msg = document.getElementById('player-msg');
+  msg.className = 'msg';
+  msg.textContent = '恢复中...';
+  const data = await callApi({ module: 'game', action: 'restore_user', uid: uid });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  const line = Array.isArray(data) ? (data[0] || '') : (data.error || JSON.stringify(data));
+  if (/已恢复/.test(line)) {
     showMsg(msg, line, true);
     loadUserList(currentPage);
   } else {
