@@ -777,9 +777,9 @@ function getCityBuildingInfo($uid,$cid){
 	//所有的建筑信息
 	//======
 	getBuildingTasks($uid,$cid);//完成成长任务，包括建筑卡0的解决,
-	sql_query("update `sys_building` b, `mem_building_destroying` d set b.`state`='0',b.`level`=d.`level` where b.`id`=d.`id` and b.`state`='2' and b.`cid`='$cid' and b.`state_endtime`<=unix_timestamp()");//按 mem_building_destroying 目标等级结算：普通拆除降一级，彻底拆除置0后删除
+	sql_query("update `sys_building` b, `mem_building_destroying` d set b.`state`='0',b.`level`=d.`level` where b.`id`=d.`id` and b.`state`='2' and b.`cid`='$cid' and b.`state_endtime`<=unix_timestamp()");//按 mem_building_destroying 目标等级结算：普通拆除降一级，彻底拆除置0
+	sql_query("delete b from `sys_building` b, `mem_building_destroying` d where b.`id`=d.`id` and b.`cid`='$cid' and b.`level`='0' and b.`state`='0' and d.`state_endtime`<=unix_timestamp()");//只删除彻底拆除(目标等级0)结算完的建筑，防止误删占领降级等建筑
 	sql_query("delete from mem_building_destroying where `cid`='$cid' and `state_endtime` <= unix_timestamp()");
-	sql_query("delete from sys_building where `cid`='$cid' and `level` ='0' and `state` = '0'");//删除建筑是0的显示
 	
 	//=====
 	$rets = sql_fetch_rows("select b.*,c.name as bname,c.description as buildingDescription,l.description as level_description,l.using_people from cfg_building c,sys_building b left join cfg_building_level l on l.bid=b.bid and l.`level`=b.`level` where b.`cid`='$cid' and c.`bid`=b.`bid`");

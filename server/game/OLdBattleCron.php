@@ -1144,7 +1144,7 @@ function getBattleResult($membattletroop, $end){//战斗结束处理 $membattler
 					}
 				}
 				sql_query("update sys_city set `uid`='{$uid}' where `cid`='{$resistcid}'");
-				sql_query("update sys_building set `level`=`level`-floor(rand()*4) where `cid`='{$resistcid}'");//可能出现负或0的情况
+				sql_query("update sys_building set `level`=GREATEST(`level`-floor(rand()*4),1) where `cid`='{$resistcid}'");//占领后建筑受损随机降级，保底1级防止降到0被误删
 				$level = sql_fetch_one_cell("select level from sys_building where `cid`='{$resistcid}' and `bid`=" . ID_BUILDING_GOVERMENT);
 				if($level<=0){
 				  $level=1;
