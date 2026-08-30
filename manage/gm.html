@@ -174,6 +174,23 @@
       </div>
       <div class="result-box" id="cfg-result"></div>
     </div>
+
+    <div class="card">
+      <h3>蛮夷地区开放设置</h3>
+      <div class="row">
+        <select id="province-open-select">
+          <option value="1">等级 1 - 仅羌</option>
+          <option value="2">等级 2 - 羌 + 南蛮</option>
+          <option value="3">等级 3 - 羌 + 南蛮 + 山越</option>
+          <option value="4">等级 4 - 羌 + 南蛮 + 山越 + 乌丸</option>
+          <option value="5">等级 5 - 全部开放</option>
+        </select>
+        <button class="primary" onclick="saveProvinceOpen()">保存设置</button>
+        <button class="small" onclick="loadProvinceOpen()">刷新</button>
+        <span style="font-size:12px;color:#9aa2bd">控制羌/南蛮/山越/乌丸/匈奴地图是否可攻击</span>
+      </div>
+      <div class="msg" id="province-open-msg"></div>
+    </div>
   </div>
 </main>
 
@@ -198,6 +215,27 @@
     <div class="modal-footer">
       <button class="small" onclick="closeModal('add-modal')">取消</button>
       <button class="primary" onclick="submitAdd()">确定新增</button>
+    </div>
+  </div>
+</div>
+
+<!-- 修改密码弹窗 -->
+<div class="modal-mask" id="pwd-modal">
+  <div class="modal">
+    <h3>修改密码 <span id="pwd-target" style="font-size:13px;color:#9aa2bd"></span></h3>
+    <div class="field">
+      <label>旧密码 *</label>
+      <input type="password" id="pwd-old" placeholder="输入当前密码">
+    </div>
+    <div class="field">
+      <label>新密码 *</label>
+      <input type="password" id="pwd-new" placeholder="至少 6 位">
+      <div class="hint">修改后玩家需使用新密码登录</div>
+    </div>
+    <div class="msg" id="pwd-msg"></div>
+    <div class="modal-footer">
+      <button class="small" onclick="closeModal('pwd-modal')">取消</button>
+      <button class="primary" onclick="submitPwd()">确定</button>
     </div>
   </div>
 </div>
@@ -276,6 +314,7 @@ async function loadUserList(page) {
       <td>${u.money}</td><td>${u.gift}</td><td>${u.prestige}</td><td>${u.regtime_text}</td>
       <td>
         <button class="primary" style="padding:4px 10px;font-size:12px" onclick="openRechargeModal('${u.uid}','${u.name}')">充值</button>
+        <button class="small" onclick="openPwdModal('${u.uid}','${u.name}')">改密</button>
         <button class="danger" onclick="deletePlayer(${u.uid},'${u.name}')">删除</button>
         <button class="danger" onclick="quickForbid('${u.uid}')">封禁</button>
         <button class="small" onclick="quickUnforbid('${u.uid}')">解封</button>
@@ -392,6 +431,40 @@ async function deletePlayer(uid, name) {
   }
 }
 
+// ---------- 修改密码 ----------
+let pwdUid = 0;
+function openPwdModal(uid, name) {
+  pwdUid = uid;
+  document.getElementById('pwd-target').textContent = `- ${name} (UID ${uid})`;
+  document.getElementById('pwd-old').value = '';
+  document.getElementById('pwd-new').value = '';
+  document.getElementById('pwd-msg').className = 'msg';
+  document.getElementById('pwd-modal').classList.add('show');
+}
+
+async function submitPwd() {
+  const oldP = document.getElementById('pwd-old').value.trim();
+  const newP = document.getElementById('pwd-new').value.trim();
+  const msg = document.getElementById('pwd-msg');
+  if (!oldP) { showMsg(msg, '请输入旧密码', false); return; }
+  if (!newP || newP.length < 6) { showMsg(msg, '新密码至少 6 位', false); return; }
+  if (newP === oldP) { showMsg(msg, '新密码不能与旧密码相同', false); return; }
+  msg.className = 'msg';
+  msg.textContent = '修改中...';
+  const data = await callApi({
+    module: 'game', action: 'change_password',
+    uid: pwdUid, old_password: oldP, new_password: newP
+  });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  const line = Array.isArray(data) ? (data[0] || '') : (data.error || JSON.stringify(data));
+  if (/成功/.test(line)) {
+    showMsg(msg, line, true);
+    setTimeout(() => closeModal('pwd-modal'), 1200);
+  } else {
+    showMsg(msg, line || JSON.stringify(data), false);
+  }
+}
+
 // ---------- 封禁 ----------
 async function forbidPlayer() {
   const target = document.getElementById('forbid-target').value.trim();
@@ -448,6 +521,32 @@ async function loadCfg() {
   box.textContent = `共 ${ids.length} 条 ID:\n` + ids.join(', ');
 }
 
+// ---------- 蛮夷地区开放 ----------
+async function loadProvinceOpen() {
+  const msg = document.getElementById('province-open-msg');
+  const data = await callApi({ module: 'game', action: 'open_province' });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  const line = Array.isArray(data) ? (data[0] || '') : (data.error || JSON.stringify(data));
+  const m = String(line).match(/等级\s*(\d)/);
+  if (m) document.getElementById('province-open-select').value = m[1];
+  showMsg(msg, line, true);
+}
+
+async function saveProvinceOpen() {
+  const msg = document.getElementById('province-open-msg');
+  const value = document.getElementById('province-open-select').value;
+  msg.className = 'msg';
+  msg.textContent = '保存中...';
+  const data = await callApi({ module: 'game', action: 'open_province', value: value });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  const line = Array.isArray(data) ? (data[0] || '') : (data.error || JSON.stringify(data));
+  if (/已设置/.test(line)) {
+    showMsg(msg, line, true);
+  } else {
+    showMsg(msg, line || JSON.stringify(data), false);
+  }
+}
+
 // ---------- 选项卡 ----------
 document.querySelectorAll('.tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -465,6 +564,7 @@ document.querySelectorAll('.modal-mask').forEach(mask => {
 
 // 初始加载玩家列表
 loadUserList(1);
+loadProvinceOpen();
 </script>
 </body>
 </html>

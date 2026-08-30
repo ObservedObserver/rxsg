@@ -174870,7 +174870,7 @@ INSERT INTO `mem_state` VALUES (28,0,'沙场系统下次开启时间');
 INSERT INTO `mem_state` VALUES (27,1,'phpCron的启动标志。1：可以启动，0，停止');
 INSERT INTO `mem_state` VALUES (31,3600,'每日签到必需登录value的时间才可以领取奖励');
 INSERT INTO `mem_state` VALUES (110,10,'蛮夷之地每天玩家可以掉落的宝物数量');
-INSERT INTO `mem_state` VALUES (111,1,'蛮夷城开放。1：羌，2：南蛮，3：山越，4：乌丸，5：匈奴');
+INSERT INTO `mem_state` VALUES (111,5,'蛮夷城开放。1：羌，2：南蛮，3：山越，4：乌丸，5：匈奴');
 INSERT INTO `mem_state` VALUES (40,1,'飞城打宝开关：0关闭，1开启');
 INSERT INTO `mem_state` VALUES (2000,0,'洛阳战场是否开启,0未开启,1开启,2冻结');
 INSERT INTO `mem_state` VALUES (2001,0,'洛阳战场开启时间');

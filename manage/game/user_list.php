@@ -11,7 +11,7 @@
 	$pagesize = 10;
 	$offset = ($page - 1) * $pagesize;
 
-	$where = "uid > 1000";
+	$where = "uid > 1000 and state <> 4";
 	if (!empty($keyword)) {
 		$keyword = trim($keyword);
 		if (is_numeric($keyword)) {

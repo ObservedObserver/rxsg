@@ -11,8 +11,8 @@
 	$user = sql_fetch_one("select uid,passport,name,state from sys_user where uid='$uid'");
 	if (empty($user)) exit("玩家不存在");
 
-	//踢下线
-	@file_put_contents("../game/sessions/$uid", 0);
+	//踢下线（session 文件真实路径 /var/www/html/server/game/sessions/）
+	file_put_contents("/var/www/html/server/game/sessions/$uid", "0");
 	//删除登录密码，禁止再登录
 	sql_query("delete from test_passport where passport='".$user['passport']."'");
 	//标记删号状态
