@@ -174846,7 +174846,7 @@ INSERT INTO `mem_state` VALUES (2,1,'服务器运行(1)/例行维护(0),手动�
 INSERT INTO `mem_state` VALUES (15,1001,'聊天后台最低版本');
 INSERT INTO `mem_state` VALUES (10,1788004801,'排行榜更新时间');
 INSERT INTO `mem_state` VALUES (6,1387090800,'开服时间(10天后启动史诗任务自动捐献)');
-INSERT INTO `mem_state` VALUES (5,0,'黄巾之乱史诗任务是否完成： -1:未开启 0:已开启 1:已经完成');
+INSERT INTO `mem_state` VALUES (5,1,'黄巾之乱史诗任务是否完成： -1:未开启 0:已开启 1:已经完成');
 INSERT INTO `mem_state` VALUES (4,3000,'人数上限');
 INSERT INTO `mem_state` VALUES (100,100000,'最大注册人数');
 INSERT INTO `mem_state` VALUES (20,1215673200,'天降神仙助发展(登录即送三人符道具)');
@@ -174871,6 +174871,10 @@ INSERT INTO `mem_state` VALUES (27,1,'phpCron的启动标志。1：可以启动�
 INSERT INTO `mem_state` VALUES (31,3600,'每日签到必需登录value的时间才可以领取奖励');
 INSERT INTO `mem_state` VALUES (110,10,'蛮夷之地每天玩家可以掉落的宝物数量');
 INSERT INTO `mem_state` VALUES (111,5,'蛮夷城开放。1：羌，2：南蛮，3：山越，4：乌丸，5：匈奴');
+INSERT INTO `mem_state` VALUES (112,0,'长安是否开放攻击：0禁止 1开放');
+INSERT INTO `mem_state` VALUES (113,0,'全民休战开关：0禁用 1启用（配合114/115时间戳）');
+INSERT INTO `mem_state` VALUES (114,1327244400,'全民休战开始时间戳');
+INSERT INTO `mem_state` VALUES (115,1327453200,'全民休战结束时间戳');
 INSERT INTO `mem_state` VALUES (40,1,'飞城打宝开关：0关闭，1开启');
 INSERT INTO `mem_state` VALUES (2000,0,'洛阳战场是否开启,0未开启,1开启,2冻结');
 INSERT INTO `mem_state` VALUES (2001,0,'洛阳战场开启时间');
@@ -624876,6 +624880,7 @@ CREATE TABLE `sys_hero_task` (
   `group` int(11) NOT NULL DEFAULT '0',
   `state` int(11) NOT NULL DEFAULT '0',
   `endtime` int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`uid`,`group`,`tid`),
   KEY `uid` (`uid`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -625073,6 +625078,7 @@ CREATE TABLE `sys_lionize` (
   `npcid` int(11) NOT NULL DEFAULT '0',
   `state` int(11) NOT NULL DEFAULT '0',
   `friend` int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`uid`,`npcid`),
   KEY `uid` (`uid`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -673046,6 +673052,7 @@ CREATE TABLE `sys_user_taskstate` (
   `tid` int(11) NOT NULL DEFAULT '0',
   `starttime` int(11) NOT NULL DEFAULT '0',
   `endtime` int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`uid`,`tid`),
   KEY `uid` (`uid`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;
@@ -673187,6 +673194,7 @@ CREATE TABLE `test_cheat` (
   `uid` int(11) NOT NULL,
   `money` int(11) NOT NULL DEFAULT '0',
   `time` int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (`uid`),
   KEY `uid` (`uid`)
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8;
 /*!40101 SET character_set_client = @saved_cs_client */;

@@ -191,6 +191,59 @@
       </div>
       <div class="msg" id="province-open-msg"></div>
     </div>
+
+    <div class="card">
+      <h3>史诗任务进度设置</h3>
+      <div class="row">
+        <span style="font-size:13px">黄巾之乱</span>
+        <select id="epic-huangjin">
+          <option value="-1">-1 未开启</option>
+          <option value="0">0 已开启</option>
+          <option value="1">1 已完成</option>
+        </select>
+        <span style="font-size:13px">讨伐董卓</span>
+        <select id="epic-dongzhuo">
+          <option value="0">0 未开启</option>
+          <option value="1">1 已开启</option>
+          <option value="2">2 十常侍完成</option>
+          <option value="3">3 讨伐完成</option>
+        </select>
+        <button class="primary" onclick="saveEpic()">保存设置</button>
+        <button class="small" onclick="loadEpic()">刷新</button>
+        <span style="font-size:12px;color:#9aa2bd">黄巾史诗完成后才能攻击县城等名城</span>
+      </div>
+      <div class="msg" id="epic-msg"></div>
+    </div>
+
+    <div class="card">
+      <h3>名城与活动开放设置</h3>
+      <div class="row">
+        <span style="font-size:13px">洛阳</span>
+        <select id="city-luoyang">
+          <option value="0">0 禁止</option>
+          <option value="1">1 开放</option>
+        </select>
+        <span style="font-size:13px">长安</span>
+        <select id="city-changan">
+          <option value="0">0 禁止</option>
+          <option value="1">1 开放</option>
+        </select>
+        <span style="font-size:13px">全民休战</span>
+        <select id="city-bidwar">
+          <option value="0">0 禁用</option>
+          <option value="1">1 启用</option>
+        </select>
+      </div>
+      <div class="row">
+        <span style="font-size:13px">休战开始时间戳</span>
+        <input type="text" id="city-bidwar-start" style="width:110px" placeholder="unix时间戳">
+        <span style="font-size:13px">休战结束时间戳</span>
+        <input type="text" id="city-bidwar-end" style="width:110px" placeholder="unix时间戳">
+        <button class="primary" onclick="saveCityOpen()">保存设置</button>
+        <button class="small" onclick="loadCityOpen()">刷新</button>
+      </div>
+      <div class="msg" id="city-open-msg"></div>
+    </div>
   </div>
 </main>
 
@@ -547,6 +600,76 @@ async function saveProvinceOpen() {
   }
 }
 
+// ---------- 史诗任务进度 ----------
+async function loadEpic() {
+  const msg = document.getElementById('epic-msg');
+  const data = await callApi({ module: 'game', action: 'set_epic' });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  const lines = Array.isArray(data) ? data : [];
+  msg.className = 'msg';
+  msg.innerHTML = lines.map(l => '<div>' + l + '</div>').join('') || '（无数据）';
+  for (const l of lines) {
+    const m = String(l).match(/黄巾之乱史诗状态=(-?\d)/);
+    if (m) document.getElementById('epic-huangjin').value = m[1];
+    const m2 = String(l).match(/讨伐董卓史诗状态=(-?\d)/);
+    if (m2) document.getElementById('epic-dongzhuo').value = m2[1];
+  }
+}
+
+async function saveEpic() {
+  const msg = document.getElementById('epic-msg');
+  msg.className = 'msg';
+  msg.textContent = '保存中...';
+  const h = document.getElementById('epic-huangjin').value;
+  const d = document.getElementById('epic-dongzhuo').value;
+  await callApi({ module: 'game', action: 'set_epic', set: 1, state: 5, value: h });
+  await callApi({ module: 'game', action: 'set_epic', set: 1, state: 7, value: d });
+  await loadEpic();
+}
+
+// ---------- 名城与活动开放 ----------
+async function loadCityOpen() {
+  const msg = document.getElementById('city-open-msg');
+  const data = await callApi({ module: 'game', action: 'set_city_open' });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  const lines = Array.isArray(data) ? data : [];
+  msg.className = 'msg';
+  msg.innerHTML = lines.map(l => '<div>' + l + '</div>').join('') || '（无数据）';
+  const kv = {};
+  for (const l of lines) {
+    const m = String(l).match(/^([^=]+)=(-?\d+)/);
+    if (m) kv[m[1]] = m[2];
+  }
+  if (kv['洛阳开放'] !== undefined) document.getElementById('city-luoyang').value = kv['洛阳开放'];
+  if (kv['长安开放'] !== undefined) document.getElementById('city-changan').value = kv['长安开放'];
+  if (kv['全民休战'] !== undefined) document.getElementById('city-bidwar').value = kv['全民休战'];
+  if (kv['休战开始时间戳'] !== undefined) document.getElementById('city-bidwar-start').value = kv['休战开始时间戳'];
+  if (kv['休战结束时间戳'] !== undefined) document.getElementById('city-bidwar-end').value = kv['休战结束时间戳'];
+}
+
+async function saveCityOpen() {
+  const msg = document.getElementById('city-open-msg');
+  msg.className = 'msg';
+  msg.textContent = '保存中...';
+  const data = await callApi({
+    module: 'game', action: 'set_city_open', set: 1,
+    luoyang: document.getElementById('city-luoyang').value,
+    changan: document.getElementById('city-changan').value,
+    bidwar: document.getElementById('city-bidwar').value,
+    start: document.getElementById('city-bidwar-start').value || '',
+    end: document.getElementById('city-bidwar-end').value || ''
+  });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  const lines = Array.isArray(data) ? data : [];
+  const line0 = lines[0] || '';
+  if (/已保存/.test(line0)) {
+    showMsg(msg, lines.join('<br>'), true);
+  } else {
+    showMsg(msg, line0 || JSON.stringify(data), false);
+  }
+  await loadCityOpen();
+}
+
 // ---------- 选项卡 ----------
 document.querySelectorAll('.tabs button').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -565,6 +688,8 @@ document.querySelectorAll('.modal-mask').forEach(mask => {
 // 初始加载玩家列表
 loadUserList(1);
 loadProvinceOpen();
+loadEpic();
+loadCityOpen();
 </script>
 </body>
 </html>

@@ -59,9 +59,9 @@ echo "Done. bloodwar has $tables tables."
 echo "  Game:      http://localhost:8080/"
 echo "  GM admin:  http://localhost:8080/manage/"
 
-# --- 5. install game cron (every 5s, idempotent) ---
+# --- 5. install game cron (every 1s, idempotent) ---
 # 自动写入/更新 crontab，避免迁移后遗忘。crontab 最小粒度是分钟，
-# 故用 12 条 "sleep 0..55" 条目实现每 5 秒触发一次 run_cron.sh。
+# 故用 60 条 "sleep 0..59" 条目实现每 1 秒触发一次 run_cron.sh。
 setup_cron() {
   local project_dir="$1"
   local marker="# --- rxsg cron (auto-managed by deploy.sh) ---"
@@ -74,13 +74,13 @@ setup_cron() {
   if ! grep -q "run_cron.sh" "$tmp"; then
     {
       echo "$marker"
-      for s in $(seq 0 5 55); do
+      for s in $(seq 0 1 59); do
         echo "* * * * * sleep $s; $project_dir/run_cron.sh > /dev/null 2>&1"
       done
       echo "# --- end rxsg cron ---"
     } >> "$tmp"
     crontab "$tmp"
-    echo "Installed rxsg cron: run_cron.sh every 5s (12 triggers)."
+    echo "Installed rxsg cron: run_cron.sh every 1s (60 triggers)."
   else
     echo "rxsg cron already present; skipped."
   fi
