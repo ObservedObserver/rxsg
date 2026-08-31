@@ -29,6 +29,13 @@ function getCityInfo($uid,$param)
 	}
 	else
 	{
+		// 尚未创建城池的新玩家（state=3，处于建角引导）：返回空数据，
+		// 客户端停留在建角界面，避免每 10 秒轮询时误报"城池已经被占领"
+		$userState = sql_fetch_one_cell("select state from sys_user where uid='$uid'");
+		if ($userState == 3)
+		{
+			return array();
+		}
 		$cityCount = sql_fetch_one_cell("select count(*) from sys_city where uid='$uid'");
 		if ($cityCount == 0)
 		{

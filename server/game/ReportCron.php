@@ -509,8 +509,11 @@ function HandleUsersRank(){
      sql_query('TRUNCATE TABLE `rank_union`');
      sql_query('insert into rank_union(`uid`,`name`,`leader`,`member`,`prestige`) select n.id,n.name,u.name,n.member,n.prestige from sys_union n,sys_user u where n.leader=u.uid order by n.prestige desc');
      sql_query('update rank_union set famouscity=(select count(c.type) from sys_city c,sys_user u where c.type>0 and rank_union.uid=u.union_id and u.uid=c.uid)');
-     sql_query('TRUNCATE TABLE `sys_union_city`');
-     sql_query('insert into sys_union_city(`unionid`,`count`) select uid,famouscity from rank_union where famouscity>0 order by uid');
+    sql_query('TRUNCATE TABLE `sys_union_city`');
+    sql_query('insert into sys_union_city(`unionid`,`count`) select uid,famouscity from rank_union where famouscity>0 order by uid');
+    // 联盟霸业排行（按占领名城数），数据源为 sys_union_city
+    sql_query('TRUNCATE TABLE `rank_union_city`');
+    sql_query('insert into rank_union_city(`uid`,`name`,`leader`,`member`,`famouscity`,`prestige`) select c.unionid,n.name,u.name,n.member,c.count,n.prestige from sys_union_city c,sys_union n,sys_user u where c.unionid=n.id and n.leader=u.uid order by c.count desc,n.prestige desc');
      //=======将领
      sql_query('TRUNCATE TABLE `rank_hero`');
      sql_query('TRUNCATE TABLE `rank_hero_affairs`');

@@ -7,6 +7,9 @@ require_once(MANAGE_ROOT_PATH . '/config.php');
 require_once(dirname(MANAGE_ROOT_PATH) . "/server/lib/mysql.php");
 require_once(dirname(MANAGE_ROOT_PATH) . "/server/lib/DB.php");
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
 $ret = array();
 $json_format = (isset($_GET['format']) && $_GET['format'] == 'json');
@@ -23,6 +26,11 @@ try{
         throw new Exception('action_error');
     }
 
+    // GM 后台登录鉴权：仅 login 模块的 login/check/logout 免登录，其余接口一律要求已登录
+    $free_login = ($_GET['module'] == 'login' && in_array($_GET['action'], array('login', 'check', 'logout')));
+    if(!$free_login && empty($_SESSION['gm_user'])){
+        throw new Exception('not_login');
+    }
 
     $signstr = '';
     ksort($_GET);

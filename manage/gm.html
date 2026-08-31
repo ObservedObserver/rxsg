@@ -87,6 +87,8 @@
   }
   .pager button:disabled { opacity: .4; cursor: not-allowed; }
   .pager span b { color: #e8b34b; }
+  .tag-on { color: #5fd07e; font-weight: 600; }
+  .tag-off { color: #9aa2bd; }
 
   /* 弹窗 */
   .modal-mask {
@@ -105,17 +107,58 @@
   .modal .field input { width: 100%; }
   .modal .field .hint { font-size: 12px; color: #6f7799; margin-top: 4px; }
   .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+  /* 登录 */
+  #login-mask {
+    display: flex; position: fixed; inset: 0; z-index: 300;
+    background: rgba(10,12,22,.93);
+    align-items: center; justify-content: center;
+  }
+  .login-box {
+    background: #232741; border-radius: 14px; padding: 34px;
+    width: 380px; max-width: 92vw;
+    box-shadow: 0 10px 40px rgba(0,0,0,.6);
+    text-align: center;
+  }
+  .login-box h2 { font-size: 20px; letter-spacing: 3px; margin-bottom: 4px; }
+  .login-box h2 span { color: #e8b34b; }
+  .login-box .sub { color: #9aa2bd; font-size: 13px; margin-bottom: 24px; }
+  .login-box .field { margin-bottom: 16px; text-align: left; }
+  .login-box .field label { display: block; font-size: 13px; color: #9aa2bd; margin-bottom: 6px; }
+  .login-box .field input { width: 100%; }
+  .login-box button { width: 100%; margin-top: 8px; }
+  .login-box .msg { text-align: center; }
 </style>
 </head>
 <body>
+<div id="login-mask">
+  <div class="login-box">
+    <h2>热血三国 <span>GM 管理后台</span></h2>
+    <div class="sub">请登录后操作</div>
+    <div class="field">
+      <label>账号</label>
+      <input type="text" id="login-username" placeholder="GM 账号" autocomplete="username">
+    </div>
+    <div class="field">
+      <label>密码</label>
+      <input type="password" id="login-pwd" placeholder="密码" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="msg" id="login-msg"></div>
+    <button class="primary" onclick="doLogin()">登 录</button>
+  </div>
+</div>
 <header>
   <h1>热血三国 <span>GM 管理后台</span></h1>
-  <div class="status">服务状态: <b>● 运行中</b></div>
+  <div style="display:flex;align-items:center;gap:14px">
+    <div class="status">服务状态: <b>● 运行中</b></div>
+    <button class="small" id="btn-logout" onclick="doLogout()" style="display:none">退出登录</button>
+  </div>
 </header>
 <div class="tabs">
   <button class="active" data-tab="player">玩家管理</button>
   <button data-tab="announce">系统公告</button>
   <button data-tab="config">配置表</button>
+  <button data-tab="settings">系统设置</button>
 </div>
 
 <main>
@@ -163,18 +206,34 @@
   <!-- 配置表 -->
   <div class="panel" id="panel-config">
     <div class="card">
-      <h3>配置表 ID 浏览</h3>
+      <h3>配置表浏览</h3>
       <div class="row">
         <select id="cfg-select">
           <option value="things">cfg_things（物品）</option>
           <option value="armor">cfg_armor（装备）</option>
           <option value="goods">cfg_goods（商城）</option>
         </select>
-        <button class="primary" onclick="loadCfg()">加载 ID 列表</button>
+        <input type="text" id="cfg-keyword" placeholder="名称模糊搜索" style="width:180px">
+        <button class="primary" onclick="loadCfg(1)">查询</button>
+        <span style="font-size:12px;color:#9aa2bd">分页浏览配置表数据，支持按名称搜索</span>
       </div>
-      <div class="result-box" id="cfg-result"></div>
+      <div class="msg" id="cfg-msg"></div>
+      <div id="cfg-table-wrap" style="display:none">
+        <table>
+          <thead id="cfg-thead"></thead>
+          <tbody id="cfg-tbody"></tbody>
+        </table>
+        <div class="pager">
+          <button id="cfg-prev" onclick="cfgGo(cfgPage-1)">上一页</button>
+          <span id="cfg-page-info"></span>
+          <button id="cfg-next" onclick="cfgGo(cfgPage+1)">下一页</button>
+        </div>
+      </div>
     </div>
+  </div>
 
+  <!-- 系统设置 -->
+  <div class="panel" id="panel-settings">
     <div class="card">
       <h3>蛮夷地区开放设置</h3>
       <div class="row">
@@ -331,8 +390,86 @@ async function callApi(params) {
   const url = API + new URLSearchParams(params).toString();
   const resp = await fetch(url, { credentials: 'same-origin' });
   const text = await resp.text();
-  try { return JSON.parse(text); }
+  let data;
+  try { data = JSON.parse(text); }
   catch (e) { return { __text: text }; }
+  if (data && data.error === 'not_login') {
+    showLogin('会话已过期，请重新登录');
+    return { __text: 'not_login' };
+  }
+  return data;
+}
+
+// ---------- 登录 ----------
+function showLogin(tip) {
+  document.getElementById('login-mask').style.display = 'flex';
+  document.getElementById('btn-logout').style.display = 'none';
+  if (tip) {
+    const msg = document.getElementById('login-msg');
+    msg.className = 'msg err';
+    msg.textContent = tip;
+  }
+}
+
+function hideLogin() {
+  document.getElementById('login-mask').style.display = 'none';
+  document.getElementById('btn-logout').style.display = '';
+  document.getElementById('login-pwd').value = '';
+}
+
+async function checkLogin() {
+  try {
+    const resp = await fetch(API + 'module=login&action=check', { credentials: 'same-origin' });
+    const data = await resp.json();
+    if (data && data[0] && data[0].status === 'ok') {
+      hideLogin();
+      initLoad();
+    }
+  } catch (e) { /* 保持登录界面 */ }
+}
+
+async function doLogin() {
+  const username = document.getElementById('login-username').value.trim();
+  const pwd = document.getElementById('login-pwd').value;
+  const msg = document.getElementById('login-msg');
+  if (!username || !pwd) {
+    msg.className = 'msg err';
+    msg.textContent = '请输入账号和密码';
+    return;
+  }
+  msg.className = 'msg';
+  msg.textContent = '登录中...';
+  try {
+    const resp = await fetch(API + 'module=login&action=login', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+      body: new URLSearchParams({ username: username, pwd: pwd }).toString()
+    });
+    const data = await resp.json();
+    if (data && data[0] && data[0].status === 'success') {
+      hideLogin();
+      initLoad();
+    } else {
+      msg.className = 'msg err';
+      msg.textContent = '用户名或密码错误';
+    }
+  } catch (e) {
+    msg.className = 'msg err';
+    msg.textContent = '登录请求失败';
+  }
+}
+
+async function doLogout() {
+  await fetch(API + 'module=login&action=logout', { credentials: 'same-origin' });
+  showLogin();
+}
+
+function initLoad() {
+  loadUserList(1);
+  loadProvinceOpen();
+  loadEpic();
+  loadCityOpen();
 }
 
 function showMsg(el, text, ok) {
@@ -588,16 +725,55 @@ async function loadAnnounce() {
 }
 
 // ---------- 配置表 ----------
-async function loadCfg() {
+let cfgPage = 1;
+const cfgColumns = {
+  things: [['tid', 'ID'], ['name', '名称'], ['position', '位置'], ['inuse', '启用'], ['description', '描述']],
+  armor: [['id', 'ID'], ['name', '名称'], ['part', '部位'], ['type', '类型'], ['hero_level', '等级'], ['inuse', '启用'], ['description', '描述']],
+  goods: [['gid', 'ID'], ['name', '名称'], ['group', '分组'], ['value', '价值'], ['inuse', '启用'], ['description', '描述']],
+};
+
+async function loadCfg(page) {
+  cfgPage = page || 1;
   const type = document.getElementById('cfg-select').value;
-  const box = document.getElementById('cfg-result');
-  box.textContent = '加载中...';
-  const data = await callApi({ module: 'admin', action: 'find_cfg' });
-  if (data.__text) { box.textContent = '接口返回异常: ' + data.__text; return; }
-  const ids = data[type];
-  if (!ids || !ids.length) { box.textContent = '无数据'; return; }
-  box.textContent = `共 ${ids.length} 条 ID:\n` + ids.join(', ');
+  const keyword = document.getElementById('cfg-keyword').value.trim();
+  const msg = document.getElementById('cfg-msg');
+  const wrap = document.getElementById('cfg-table-wrap');
+  msg.className = 'msg';
+  msg.textContent = '加载中...';
+  const data = await callApi({
+    module: 'admin', action: 'find_cfg',
+    type: type, keyword: keyword, page: cfgPage, pagesize: 50
+  });
+  if (data.__text) { showMsg(msg, '接口返回异常: ' + data.__text, false); return; }
+  if (data.error) { showMsg(msg, data.error, false); return; }
+  const list = data.list || [];
+  const total = data.total || 0;
+  if (!list.length) {
+    wrap.style.display = 'none';
+    showMsg(msg, total ? '该页无数据' : '未找到匹配记录', false);
+    return;
+  }
+  const cols = cfgColumns[type] || cfgColumns.things;
+  document.getElementById('cfg-thead').innerHTML =
+    '<tr>' + cols.map(c => '<th>' + c[1] + '</th>').join('') + '</tr>';
+  document.getElementById('cfg-tbody').innerHTML = list.map(row => {
+    return '<tr>' + cols.map(c => {
+      let v = row[c[0]];
+      if (c[0] === 'inuse') v = (String(v) === '1') ? '<span class="tag-on">启用</span>' : '<span class="tag-off">停用</span>';
+      else if (v === null || v === undefined || v === '') v = '-';
+      return '<td>' + v + '</td>';
+    }).join('') + '</tr>';
+  }).join('');
+  wrap.style.display = 'block';
+  const totalPages = Math.max(1, Math.ceil(total / (data.pagesize || 50)));
+  document.getElementById('cfg-page-info').innerHTML = `共 <b>${total}</b> 条，第 <b>${cfgPage}</b> / ${totalPages} 页`;
+  document.getElementById('cfg-prev').disabled = cfgPage <= 1;
+  document.getElementById('cfg-next').disabled = cfgPage >= totalPages;
+  msg.className = 'msg';
+  msg.textContent = '';
 }
+
+function cfgGo(p) { if (p >= 1) loadCfg(p); }
 
 // ---------- 蛮夷地区开放 ----------
 async function loadProvinceOpen() {
@@ -710,11 +886,8 @@ document.querySelectorAll('.modal-mask').forEach(mask => {
   mask.addEventListener('click', e => { if (e.target === mask) mask.classList.remove('show'); });
 });
 
-// 初始加载玩家列表
-loadUserList(1);
-loadProvinceOpen();
-loadEpic();
-loadCityOpen();
+// 先检查登录态，通过后再加载数据
+checkLogin();
 </script>
 </body>
 </html>
