@@ -22,12 +22,13 @@
 	}
 
 	$total = intval(sql_fetch_one_cell("select count(*) from sys_user where $where"));
-	$list = sql_fetch_rows("select uid,name,passport,state,bak_state,sex,money,gift,prestige,honour,regtime,lastcid,union_id from sys_user where $where order by uid asc limit $offset,$pagesize");
+	$list = sql_fetch_rows("select u.uid,u.name,u.passport,u.state,u.bak_state,u.sex,u.money,u.gift,u.prestige,u.honour,u.regtime,u.lastcid,u.union_id,(select count from sys_goods g where g.uid=u.uid and g.gid=152) as copper from sys_user u where $where order by u.uid asc limit $offset,$pagesize");
 
 	$stateNames = array(0=>'正常',1=>'正常',3=>'新建待建城',4=>'删号',5=>'锁定');
 	foreach ($list as &$u) {
 		$u['state_name'] = isset($stateNames[intval($u['state'])]) ? $stateNames[intval($u['state'])] : $u['state'];
 		$u['regtime_text'] = $u['regtime'] ? date('Y-m-d H:i', $u['regtime']) : '-';
+		$u['copper'] = intval($u['copper']);
 	}
 	unset($u);
 

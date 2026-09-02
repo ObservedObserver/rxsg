@@ -388,7 +388,12 @@ let currentKeyword = '';
 
 async function callApi(params) {
   const url = API + new URLSearchParams(params).toString();
-  const resp = await fetch(url, { credentials: 'same-origin' });
+  let resp;
+  try {
+    resp = await fetch(url, { credentials: 'same-origin' });
+  } catch (e) {
+    return { __text: '网络请求失败：' + (e && e.message ? e.message : String(e)) + '（请确认服务器可达后重试）' };
+  }
   const text = await resp.text();
   let data;
   try { data = JSON.parse(text); }
@@ -497,7 +502,7 @@ async function loadUserList(page) {
     document.getElementById('pager').style.display = 'none';
     return;
   }
-  let html = '<table><thead><tr><th>UID</th><th>君主名</th><th>通行证</th><th>状态</th><th>元宝</th><th>礼金</th><th>声望</th><th>注册时间</th><th>操作</th></tr></thead><tbody>';
+  let html = '<table><thead><tr><th>UID</th><th>君主名</th><th>通行证</th><th>状态</th><th>元宝</th><th>礼金</th><th>铜钱</th><th>声望</th><th>注册时间</th><th>操作</th></tr></thead><tbody>';
   list.forEach(u => {
     const isDeleted = String(u.state) === '4';
     const stateHtml = isDeleted
@@ -516,7 +521,7 @@ async function loadUserList(page) {
     }
     html += `<tr>
       <td>${u.uid}</td><td>${u.name}</td><td>${u.passport}</td><td>${stateHtml}</td>
-      <td>${u.money}</td><td>${u.gift}</td><td>${u.prestige}</td><td>${u.regtime_text}</td>
+      <td>${u.money}</td><td>${u.gift}</td><td>${u.copper ?? 0}</td><td>${u.prestige}</td><td>${u.regtime_text}</td>
       <td>${opsHtml}</td>
     </tr>`;
   });
