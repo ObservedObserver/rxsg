@@ -261,6 +261,19 @@ function HandleTroop(){
 												$solds[$v['sid']]=$v['count'];
 											}
 										}
+										//合并目标城驻防守军(task=6,state=3,存于 sys_troops)
+										$defs=sql_fetch_rows("select `soldiers` from sys_troops where `task`=6 and `state`=3 and `cid`='$targetcid'");
+										if($defs){
+											foreach($defs as $d){
+												$ds=troop2array($d['soldiers']);
+												if($ds){
+													foreach($ds as $sid=>$cnt){
+														if(isset($solds[$sid])) $solds[$sid]+=$cnt;
+														else $solds[$sid]=$cnt;
+													}
+												}
+											}
+										}
 									}
 									if($solds){
 										$name=$GLOBALS['battle']['patrol_report_soldier'];

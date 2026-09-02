@@ -892,7 +892,9 @@ function StartTroop($uid,$cid,$param)
 	}
 	if ($allcarry+10 < $gold +$food + $wood + $rock +$iron + $foodUse)
 	{
-		throw new Exception($GLOBALS['StartTroop']['army_carry_limit']);
+		$needTotal=$gold+$food+$wood+$rock+$iron+$foodUse;
+		$limitTotal=$allcarry+10;
+		throw new Exception(sprintf($GLOBALS['StartTroop']['army_carry_limit'],number_format($limitTotal),number_format($needTotal),number_format($needTotal-$limitTotal)));
 	}
 
 
