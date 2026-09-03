@@ -277,19 +277,19 @@ function executeCommand($uid,$param) {
 		$ret="sql执行成功！";
 	}else if ($command=="finish"){ 		
 		if ($words[1]=="huangjin"){ //黄巾之乱马上完成
-			sql_query("update huangjin_progress set curvalue =  \`maxvalue\` ");
-			sql_query("update huangjin_progress set curvalue =  \`maxvalue\`-1 where tid=12001");			
+			sql_query("update huangjin_progress set curvalue =  `maxvalue` ");
+			sql_query("update huangjin_progress set curvalue =  `maxvalue`-1 where tid=12001");			
 			$ret="黄巾之乱捐献任务完成，只剩捐献粮食！";
 		}
 		if ($words[1]=="dongzhuo1"){ 
-			sql_query("update  dongzhuo_progress set curvalue =  \`maxvalue\` where tid between 15001 and 15004");
-			sql_query("update  dongzhuo_progress set curvalue =  \`maxvalue\`-1 where tid=15002");		
+			sql_query("update  dongzhuo_progress set curvalue =  `maxvalue` where tid between 15001 and 15004");
+			sql_query("update  dongzhuo_progress set curvalue =  `maxvalue`-1 where tid=15002");		
 			addThings($uid,21,2000,1);					
 			$ret="讨伐董卓第一阶段捐献任务完成，只剩流离百姓1";
 		}
 		if ($words[1]=="dongzhuo2"){ 
-			sql_query("update dongzhuo_progress set curvalue =  \`maxvalue\` ");
-			sql_query("update dongzhuo_progress set curvalue =  \`maxvalue\`-1 where tid=15301");			
+			sql_query("update dongzhuo_progress set curvalue =  `maxvalue` ");
+			sql_query("update dongzhuo_progress set curvalue =  `maxvalue`-1 where tid=15301");			
 			$ret="讨伐董卓第二阶段捐献任务完成，只剩珍珠1";
 		}	
 	}

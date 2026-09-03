@@ -891,8 +891,8 @@ function HandleNextTask(){
                    	  //将普通城设置成十常的城池
 					  sql_query("update sys_city set uid = 896 where uid = 895");
 					}else if($shichangshistate==1){//判断十党侍任务是否结束
-					  $shitasknums = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=(\`maxvalue\`/2) and tid>15000 and tid <15005");
-					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=\`maxvalue\` and tid>15000 and tid <15005");
+					  $shitasknums = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=(`maxvalue`/2) and tid>15000 and tid <15005");
+					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=`maxvalue` and tid>15000 and tid <15005");
                       $shitasknum = count($shitasknums);//每个任务完成50%及以上开启
 					  $shitasknume = count($shitasknumes);//完成所有任务的一半
 					  if($shitasknum==4 || $shitasknume==2){
@@ -934,7 +934,7 @@ function HandleNextTask(){
 		              sql_query("update sys_city_soldier a, sys_city b set sid = sid + 5 where a.cid = b.cid and count > 0 and b.uid = 659 and sid between 23 and 27");
 	                  sql_query("update sys_city_hero set uid = 659 where uid = 896 and cid in (select cid from sys_city where uid = 659)");
 	                }else if($shichangshistate==1){//判断讨伐董卓任务结束没有
-					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=\`maxvalue\`");
+					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=`maxvalue`");
                       $shitasknume = count($shitasknumes);//完成所有任务
 					  if($shitasknume>=46){
 					      sql_query("update mem_state set  value=unix_timestamp() where state=120");//保存结束时间点
