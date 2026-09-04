@@ -112,8 +112,12 @@ function return_new_place($battleid,$round){
 				 $resistsoldiersArray[$defence_key]['speed'] = 0;
 				 $resistsoldiersArray[$defence_key]['gongjifanwei'] = 0;
 				 $resistsoldiersArray[$defence_key]['hp'] = $_SESSION['battle'][$battleid]['mem']['wallhp'];//城墙生命
-				 $resistsoldiersArray[$defence_key]['attack'] = 0;
-				 $defenceArray = explode(',', $defence);
+			 $resistsoldiersArray[$defence_key]['attack'] = 0;
+			 //守城射程加成:抛射科技(tid14)每级+5% 与 城墙等级每级+5%,与 cfg_js.php defcityadd 同款(官网原版规则)
+			 $dtec = (int)sql_fetch_one_cell("select `level` from sys_city_technic where `cid`='$resiststartcid' and `tid`=14");
+			 $dwall = (int)$_SESSION['battle'][$battleid]['mem']['walllevel'];
+			 $defence_shoot_add = 1 + $dwall*0.05 + $dtec*0.05;
+			 $defenceArray = explode(',', $defence);
 				 $defenceCount = array_shift($defenceArray);
 				 for ($i = 1; $i < $defenceCount+1; $i++){
 					  $did = array_shift($defenceArray);//取城防类型
@@ -124,11 +128,13 @@ function return_new_place($battleid,$round){
 					  $cnt = array_shift($defenceArray);
 					  if ($cnt < 0) $cnt = 0;   
 					  $resistsoldiersArray[$defence_key+$i]['count'] = $cnt;
-					  $resistsoldiersArray[$defence_key+$i]['speed'] = 0;
-					  $resistsoldiersArray[$defence_key+$i]['gongjifanwei'] = $_SESSION['battle']['defence'][$did-1]['range'];
-					  $resistsoldiersArray[$defence_key+$i]['hp'] = $_SESSION['battle']['defence'][$did-1]['hp'];
-					  $resistsoldiersArray[$defence_key+$i]['ap'] = $_SESSION['battle']['defence'][$did-1]['ap'];
-					  $resistsoldiersArray[$defence_key+$i]['dp'] = $_SESSION['battle']['defence'][$did-1]['dp'];
+				  $resistsoldiersArray[$defence_key+$i]['speed'] = 0;
+				  $dinfo = $_SESSION['battle']['defence'][$did-1];
+				  //仅远程城防-箭塔(type15 且射程>=600)受城墙+抛射科技射程加成,与 defcityadd 一致;陷阱/拒马/滚木/擂石不加成
+				  $resistsoldiersArray[$defence_key+$i]['gongjifanwei'] = ($dinfo['type']==15 && $dinfo['range']>=600) ? $dinfo['range']*$defence_shoot_add : $dinfo['range'];
+				  $resistsoldiersArray[$defence_key+$i]['hp'] = $dinfo['hp'];
+				  $resistsoldiersArray[$defence_key+$i]['ap'] = $dinfo['ap'];
+				  $resistsoldiersArray[$defence_key+$i]['dp'] = $dinfo['dp'];
 					  $resistsoldiersArray[$defence_key+$i]['attack'] = 0;
 					}   
 		    }
