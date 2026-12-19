@@ -7,8 +7,12 @@ require_once(MANAGE_ROOT_PATH . '/config.php');
 require_once(dirname(MANAGE_ROOT_PATH) . "/server/lib/mysql.php");
 require_once(dirname(MANAGE_ROOT_PATH) . "/server/lib/DB.php");
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 
-$ret = '';
+$ret = array();
+$json_format = (isset($_GET['format']) && $_GET['format'] == 'json');
 try{
     if(!in_array($_SERVER["REMOTE_ADDR"], $gm_admin_ips)){
         //throw new Exception('ip_error');
@@ -22,6 +26,11 @@ try{
         throw new Exception('action_error');
     }
 
+    // GM 后台登录鉴权：仅 login 模块的 login/check/logout 免登录，其余接口一律要求已登录
+    $free_login = ($_GET['module'] == 'login' && in_array($_GET['action'], array('login', 'check', 'logout')));
+    if(!$free_login && empty($_SESSION['gm_user'])){
+        throw new Exception('not_login');
+    }
 
     $signstr = '';
     ksort($_GET);
@@ -56,8 +65,16 @@ try{
         }
     }
 }catch(Exception $e){
-    echo strrev(base64_encode(gzencode(serialize($e->getMessage()))));
+    if($json_format){
+        echo json_encode(array('error' => $e->getMessage()));
+    }else{
+        echo strrev(base64_encode(gzencode(serialize($e->getMessage()))));
+    }
     exit;
 }
-echo strrev(base64_encode(gzencode(serialize($ret))));
+if($json_format){
+    echo json_encode($ret);
+}else{
+    echo strrev(base64_encode(gzencode(serialize($ret))));
+}
 ?>

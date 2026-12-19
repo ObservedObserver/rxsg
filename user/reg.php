@@ -11,7 +11,7 @@ $connectionParams = array(
 	'dbname' => 'bloodwar',
 	'user' => 'root',
 	'password' => '123456',
-	'host' => 'localhost',
+	'host' => getenv('DB_HOST') ?: 'localhost',
 	'driver' => 'pdo_mysql',
 );
 $conn = \Doctrine\DBAL\DriverManager::getConnection($connectionParams, $config);

@@ -13,7 +13,7 @@
     	
 		sql_query("update mem_city_resource set forbidden=1 where cid in (select cid from sys_city where uid='$uid')");
 		sql_query("insert into sys_user_state (uid,forbistart,forbiend) values ('$uid',unix_timestamp(),2000000000) on duplicate key update forbistart=unix_timestamp(),forbiend=2000000000");
-		file_put_contents("../game/sessions/$uid",0);
+		file_put_contents("/var/www/html/server/game/sessions/$uid",0);
 		if ($delemail){
 			sql_query("delete from sys_mail_box where fromuid='$uid'");
 		}

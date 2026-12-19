@@ -1581,17 +1581,57 @@ function useAddUserHeroExpBook($uid, $cid, $gid,$useCount) {
 	else if ($gid == 10959)
 	$expadd = 30000;
 	
-	$needCnt = ceil($leaveExp/$expadd);
-	//$realCnt = $useCount;
-	$realCnt = $goodCnt;
+	$needCnt = ceil(max(0,$leaveExp)/$expadd);
+	if ($needCnt < 1) {
+		throw new Exception($GLOBALS['useGoods']['hero_level_full']);
+	}
+	$realCnt = $useCount;
 	if($useCount>$needCnt){
 		$realCnt = $needCnt;
 		sql_query("update sys_city_hero set exp='$maxExp' where hid='$heroInfo[hid]'");
+		$expadd = $maxExp-$heroCurExp;
 	}else{
 		$expadd = $expadd*$realCnt;
 		sql_query ( "update sys_city_hero set exp=exp+$expadd where hid='$heroInfo[hid]'" );
 	} 
 	reduceGoods ( $uid, $gid, $realCnt);
+	
+	//自动结算等级：与手动"升级"逻辑一致，经验足够则连续升级，直到经验不足或满级
+	$heroNow = sql_fetch_one("select level,exp,bravery_base,wisdom_base,affairs_base,command_base from sys_city_hero where hid='{$heroInfo['hid']}' and uid='$uid'");
+	$curLv = intval($heroNow['level']);
+	$curExp = intval($heroNow['exp']);
+	$lvChanged = false;
+	while ($curLv < $levelLimit) {
+		$totalNow = intval(sql_fetch_one_cell("select total_exp from cfg_hero_level where level='$curLv'"));
+		$upNeed = intval(sql_fetch_one_cell("select upgrade_exp from cfg_hero_level where level=".($curLv+1)));
+		if ($curExp - $totalNow >= $upNeed) {
+			$curLv++;
+			$lvChanged = true;
+		} else {
+			break;
+		}
+	}
+	if ($lvChanged) {
+		//124->125 特殊突破加成（与手动升级一致）
+		if ($curLv == 125 && $heroNow['level'] == 124) {
+			$attValue = 0.05;
+			insertHeroBaseAdds(
+				$heroInfo['hid'], $uid, 1,
+				floor($heroNow['bravery_base']*$attValue),
+				floor($heroNow['wisdom_base']*$attValue),
+				floor($heroNow['affairs_base']*$attValue),
+				floor($heroNow['command_base']*$attValue),
+				125, 125
+			);
+		}
+		sql_query("update sys_city_hero set level='$curLv' where hid='{$heroInfo['hid']}'");
+		if (sql_check("select 1 from mem_assemble where uid='$uid'")) {
+			sql_query("update mem_assemble set level='$curLv' where uid='$uid'");
+		}
+		regenerateHeroAttri($uid, $heroInfo['hid']);
+		updateCityHeroChange($uid, $cid);
+		completeTask($uid, 86);
+	}
 	
 	$msg = sprintf($GLOBALS['useGoods']['king_use_succ'],$expadd);
 	
@@ -2602,36 +2642,39 @@ function openDynamicBox($uid,$mygid) //动态生产的礼包
 		}
 	}
 	$goods = $record ['goods'];
-
-	$goodslist = explode ( ',', $goods );
-	$goodcnt = $goodslist [0];
 	$money = 0;
-	//if(!lockUser($uid)) throw new Exception($GLOBALS['pacifyPeople']['server_busy']);
+	if ($goods != '') {
+		$goodslist = explode ( ',', $goods );
+		$goodcnt = $goodslist [0];
+		//if(!lockUser($uid)) throw new Exception($GLOBALS['pacifyPeople']['server_busy']);
 
-	for($i = 1; $i < $goodcnt * 2; $i += 2) {
-		$gid = $goodslist [$i];
-		$cnt = $goodslist [$i + 1];
-		if ($gid == 0) {
-			$money += $cnt;
-			$ret [] = array ("name" => $GLOBALS ['sys'] ['LiJin'], "count" => $cnt, "gid" => 0, "description" => $GLOBALS ['sys'] ['description_of_LiJin'], "imagetype" => 0, "image" => 0 );
+		for($i = 1; $i < $goodcnt * 2; $i += 2) {
+			$gid = $goodslist [$i];
+			$cnt = $goodslist [$i + 1];
+			if ($gid == 0) {
+				$money += $cnt;
+				$ret [] = array ("name" => $GLOBALS ['sys'] ['LiJin'], "count" => $cnt, "gid" => 0, "description" => $GLOBALS ['sys'] ['description_of_LiJin'], "imagetype" => 0, "image" => 0 );
 
-		} else {
-			addGoods ( $uid, $gid, $cnt, 6 );
-			$oneGood = sql_fetch_one ( "select *,$cnt as count from cfg_goods where gid='$gid'" );
-			$ret [] = $oneGood;
+			} else {
+				addGoods ( $uid, $gid, $cnt, 6 );
+				$oneGood = sql_fetch_one ( "select *,$cnt as count from cfg_goods where gid='$gid'" );
+				$ret [] = $oneGood;
 
+			}
 		}
 	}
 	$things = $record ['things'];
 
-	$thingslist = explode ( ',', $things );
-	$thingcnt = $thingslist [0];
-	for($i = 1; $i < $thingcnt * 2; $i += 2) {
-		$tid = $thingslist [$i];
-		$cnt = $thingslist [$i + 1];
-		addthings ( $uid, $tid, $cnt, 8 );
-		$onething = sql_fetch_one ( "select *,2 as gtype,$cnt as count from cfg_things where tid='$tid'" );
-		$ret [] = $onething;
+	if ($things != '') {
+		$thingslist = explode ( ',', $things );
+		$thingcnt = $thingslist [0];
+		for($i = 1; $i < $thingcnt * 2; $i += 2) {
+			$tid = $thingslist [$i];
+			$cnt = $thingslist [$i + 1];
+			addthings ( $uid, $tid, $cnt, 8 );
+			$onething = sql_fetch_one ( "select *,2 as gtype,$cnt as count from cfg_things where tid='$tid'" );
+			$ret [] = $onething;
+		}
 	}
 
 	$armors = $record ['armor'];
@@ -2681,7 +2724,7 @@ function openTreasureBox($uid, $totalValue, $dropRate, $type) {
 			$ratesum += $goods ['rate'];
 			if ($rnd < $ratesum) {
 				$countmax = floor ( $totalValue / $goods ['value'] );
-				if ($goods ['rate'] <= 5) {
+				if ($goods ['rate'] <= 5 || $countmax < 2) {
 					$cnt = 1;
 				} else {
 					$cnt = mt_rand ( 1, ceil ( $countmax / 2 ) );
@@ -3081,7 +3124,7 @@ function openGemBox($uid, $mygid) {
 			$ratesum += $goods ['rate'];
 			if ($rnd < $ratesum) {
 				$countmax = floor ( $totalValue / $goods ['value'] );
-				if ($goods ['rate'] <= 5) {
+				if ($goods ['rate'] <= 5 || $countmax < 2) {
 					$cnt = 1;
 				} else {
 					$cnt = mt_rand ( 1, $countmax );

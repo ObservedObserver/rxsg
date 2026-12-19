@@ -1,5 +1,5 @@
 <?php
-	require_once("config/db.php");
+	require_once("server/config/db.php");
 ?>
 <html>
 <meta http-equiv="Content-Type" content="text/html; charset=gbk" />

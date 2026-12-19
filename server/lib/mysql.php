@@ -175,7 +175,7 @@
 
 	function prepare($sql,$type='') {
         $stmt = DBPDO::getConn()->prepare($sql);
-        error_log(date('Y-m-d H:i:s')."#{$type} ".$sql."\n",3,'/tmp/sql_'.date('Ymd'));
+        @error_log(date('Y-m-d H:i:s')."#{$type} ".$sql."\n",3,'/var/www/html/agents/log/sql_'.date('Ymd'));
         $stmt->setFetchMode(\PDO::FETCH_ASSOC);
         $stmt->execute();
         return $stmt;

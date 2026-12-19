@@ -37,12 +37,12 @@ if(!PRODUCTION_SERVER)
  * @param Exception $exception
  */
 function exception_handler($exception){
-    error_log($exception->getMessage() . ' file:' . $exception->getFile() . ' line:' . $exception->getLine() . "\n", 3, '/tmp/rxsg_exception');
+    error_log($exception->getMessage() . ' file:' . $exception->getFile() . ' line:' . $exception->getLine() . "\n", 3, '/var/www/html/agents/log/rxsg_exception');
     return true;
 }
 
 function error_handler($errno, $errstr, $errfile, $errline){
-    error_log($errstr . ' file:' . $errfile . ' line:' . $errline . "\n", 3, '/tmp/rxsg_error');
+    error_log($errstr . ' file:' . $errfile . ' line:' . $errline . "\n", 3, '/var/www/html/agents/log/rxsg_error');
     return true;
 }
 

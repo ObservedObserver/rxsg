@@ -22,7 +22,15 @@ function checkUserAuth($uid,$sid){
 }
 function getCityInfoRes($uid,$cid){
     $ret = array();
-    checkCityOwner($cid, $uid);
+    // 城池归属校验容错：未建角的玩家（state=3，处于建角引导）没有城池，
+    // 跳过校验避免轮询接口误报"城池已经被占领"；已建角但 cid 不匹配时自动切回自己的城池
+    if (!sql_check("select 1 from sys_city where `cid`='$cid' and `uid`='$uid'")) {
+        $myCity = sql_fetch_one_cell("select cid from sys_city where uid='$uid' limit 1");
+        if (empty($myCity)) {
+            return array(0 => sql_fetch_one("select * from sys_user where uid='$uid'"));
+        }
+        $cid = $myCity;
+    }
 	$user = sql_fetch_one("select * from sys_user where uid='$uid'");
     $openLottery = sql_fetch_one_cell("select value from mem_state where state = 150");
 	if(empty($openLottery) || $openLottery == "" || $openLottery == false)
@@ -185,16 +193,18 @@ function getCityInfoArmy($uid,$cid)
 {
     $ret = array();                                                                          
     //本城拥有的军队                    
-    checkCityOwner($cid, $uid);                 
-    $ret[] = sql_fetch_rows("select * from sys_city_soldier where `cid`='$cid' order by sid");
+    if (sql_check("select 1 from sys_city where `cid`='$cid' and `uid`='$uid'")) {
+        $ret[] = sql_fetch_rows("select * from sys_city_soldier where `cid`='$cid' order by sid");
+    }
     return $ret;
 }
 function getCityInfoDefence($uid,$cid)
 {
     $ret = array();
     //本城拥有的城防                  
-    checkCityOwner($cid, $uid);
-    $ret[] = sql_fetch_rows("select * from sys_city_defence where `cid`='$cid' order by did");
+    if (sql_check("select 1 from sys_city where `cid`='$cid' and `uid`='$uid'")) {
+        $ret[] = sql_fetch_rows("select * from sys_city_defence where `cid`='$cid' order by did");
+    }
     return $ret;
 }
 

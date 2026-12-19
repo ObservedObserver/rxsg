@@ -25,7 +25,7 @@ function getCurrentUser($trace)
 	curl_setopt($ch,CURLOPT_RETURNTRANSFER,1);
 	$content=curl_exec($ch);
 	$arr = explode(":",$content);
-	file_put_contents("/home/login.log",$url."|||".$content."\n",FILE_APPEND);
+	file_put_contents("/var/www/html/agents/log/xiaonei_login.log",$url."|||".$content."\n",FILE_APPEND);
 if (count($arr)==4) {
 		return $arr[1];
 	} else {

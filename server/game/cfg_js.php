@@ -39,9 +39,9 @@ function HandleTroop(){
 		$state=$row['state'];
 		$bid=$row['battlefieldid'];
 		if($bid==0){
-			$tempid=file_get_contents('cron/uptroop');
+			$tempid=file_get_contents(__DIR__.'/cron/uptroop');
 			if(($id*10+$state)==$tempid) continue;
-			else file_put_contents('cron/uptroop', $id.$state);
+			else file_put_contents(__DIR__.'/cron/uptroop', $id.$state);
 		}
 		$field=check_field_owner($targetcid);
 		$s_province=$field['province'];
@@ -261,6 +261,19 @@ function HandleTroop(){
 												$solds[$v['sid']]=$v['count'];
 											}
 										}
+										//合并目标城驻防守军(task=6,state=3,存于 sys_troops)
+										$defs=sql_fetch_rows("select `soldiers` from sys_troops where `task`=6 and `state`=3 and `cid`='$targetcid'");
+										if($defs){
+											foreach($defs as $d){
+												$ds=troop2array($d['soldiers']);
+												if($ds){
+													foreach($ds as $sid=>$cnt){
+														if(isset($solds[$sid])) $solds[$sid]+=$cnt;
+														else $solds[$sid]=$cnt;
+													}
+												}
+											}
+										}
 									}
 									if($solds){
 										$name=$GLOBALS['battle']['patrol_report_soldier'];
@@ -407,7 +420,7 @@ function HandleTroop(){
 					case 4:{
 						 if(sql_check("select * from sys_troops where state='3' and targetcid='$targetcid' and `battleid`<>'$row[battleid]'")){
 							 sql_query("update sys_troops set state=2 where `id`='$id'");
-							 file_put_contents('cron/uptroop', $id."2");
+							 file_put_contents(__DIR__.'/cron/uptroop', $id."2");
 						    } else{
 							  if($type<4 && $field['uid']<1000) {$hascreat=checkSodier($field);}
 							  if($row['targettroopid']>0) 
@@ -1113,6 +1126,9 @@ function chose_hero($cid,$hid=0){
 	}
 	$sumRate=0;
 	$herocnt=$i;
+	if ($herocnt <= 0 || $ratesum <= 0) {
+		return isset($ret) ? $ret : array();
+	}
 	$rate=mt_rand(1,$ratesum);
 	for($i=0;$i<$herocnt;$i++)
 	{

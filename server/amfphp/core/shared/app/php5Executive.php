@@ -58,15 +58,13 @@ class Executive {
 		{
 			$output = Executive::deferredMethodCall($bodyObj, $object, $method, $args);
 		}
-		catch(Exception $fault)
-		{
-            var_dump(0,$fault->getMessage());
-            exit;
-			$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $fault->getFile(), $fault->getLine(), 'AMFPHP_INCLUDE_ERROR');
+	catch(Exception $fault)
+	{
+		$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $fault->getFile(), $fault->getLine(), 'AMFPHP_INCLUDE_ERROR');
 
-			MessageException::throwException($bodyObj, $ex);
-			$output = '__amfphp_error';
-		}
+		MessageException::throwException($bodyObj, $ex);
+		$output = '__amfphp_error';
+	}
 		return $output;
 	}
 
@@ -87,16 +85,14 @@ class Executive {
 			$construct = new $className($className);
 			$amfphp['classInstances'][$className] = $construct;
 		}
-		catch(Exception $fault)
-		{
-			var_dump(1,$fault->getMessage());
-			exit;
-			//When constructing a class, getLine and getFile don't refer to the appropriate thing,
-			//hence this hack
-			$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $bodyObj->classPath, 'Undetermined line  in constructor', 'AMFPHP_BUILD_ERROR');
-			MessageException::throwException($bodyObj, $ex);
-			$construct = '__amfphp_error';
-		}
+	catch(Exception $fault)
+	{
+		//When constructing a class, getLine and getFile don't refer to the appropriate thing,
+		//hence this hack
+		$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $bodyObj->classPath, 'Undetermined line  in constructor', 'AMFPHP_BUILD_ERROR');
+		MessageException::throwException($bodyObj, $ex);
+		$construct = '__amfphp_error';
+	}
 
 		return $construct;
 	}
@@ -120,15 +116,13 @@ class Executive {
 				$output = call_user_func_array (array(&$object, $method), $args);
 			}
 		}
-		catch(Exception $fault)
-		{
-			var_dump(2,$fault->getMessage());
-			exit;
-			$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $fault->getFile(), $fault->getLine(), 'AMFPHP_INCLUDE_ERROR');
-			$output = '__amfphp_error';
-			MessageException::throwException($bodyObj, $ex);
+	catch(Exception $fault)
+	{
+		$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $fault->getFile(), $fault->getLine(), 'AMFPHP_INCLUDE_ERROR');
+		$output = '__amfphp_error';
+		MessageException::throwException($bodyObj, $ex);
 
-		}
+	}
 
 		return $output;
 	}
@@ -145,16 +139,13 @@ class Executive {
 			require_once($location);
 			$included = true;
 		}
-		catch(Exception $fault)
-		{
-			var_dump(3,$fault->getMessage(), $fault->getFile(), $fault->getLine());
+	catch(Exception $fault)
+	{
+		$included = false;
+		$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $fault->getFile(), $fault->getLine(), 'AMFPHP_INCLUDE_ERROR');
 
-			exit;
-			$included = false;
-			$ex = new MessageException(E_USER_ERROR, $fault->getMessage(), $fault->getFile(), $fault->getLine(), 'AMFPHP_INCLUDE_ERROR');
-
-			MessageException::throwException($bodyObj, $ex);
-		}
+		MessageException::throwException($bodyObj, $ex);
+	}
 		return $included;
 	}
 }

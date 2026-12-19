@@ -35,27 +35,48 @@ function adapterAction (&$amfbody) {
 			//Check to see if this is in fact a RemotingMessage
 			$body = $amfbody->getValue();
 			$handled = false;
-			
-			$messageType = $body[0]->_explicitType;
+
+			$msg = isset($body[0]) ? $body[0] : null;
+			$messageType = '';
+			if (is_object($msg) && isset($msg->_explicitType)) {
+				$messageType = $msg->_explicitType;
+			} elseif (is_array($msg) && isset($msg['_explicitType'])) {
+				$messageType = $msg['_explicitType'];
+			}
+			// Ruffle compatibility: Flex messages are encoded as AMF0 arrays
+			// without a type identifier, so detect them by shape.
+			if ($messageType === '' && is_array($msg)) {
+				if (isset($msg['operation']) && $msg['operation'] == 5
+					&& array_key_exists('messageId', $msg)
+					&& array_key_exists('destination', $msg)) {
+					$messageType = 'flex.messaging.messages.CommandMessage';
+				} elseif (isset($msg['source']) && isset($msg['operation'])
+					&& is_string($msg['operation'])
+					&& array_key_exists('body', $msg)) {
+					$messageType = 'flex.messaging.messages.RemotingMessage';
+				}
+			}
+
 			if($messageType == 'flex.messaging.messages.RemotingMessage')
 			{
 				$handled = true;
-				
+
+				$msgBody = amf_msg_get($msg, 'body');
 				//Fix for AMF0 mixed array bug in Flex 2
-				if(isset($body[0]->body['length']))
+				if(is_array($msgBody) && isset($msgBody['length']))
 				{
-					unset($body[0]->body['length']);
+					unset($msgBody['length']);
 				}
-				
-				$amfbody->setValue($body[0]->body);
+
+				$amfbody->setValue($msgBody);
 				$amfbody->setSpecialHandling("RemotingMessage");
-				$amfbody->setMetadata("clientId", $body[0]->clientId);
-				$amfbody->setMetadata("messageId", $body[0]->messageId);
-				
-				$GLOBALS['amfphp']['lastMessageId'] = $body[0]->messageId;
-				
-				$methodname = $body[0]->operation;
-				$classAndPackage = $body[0]->source;
+				$amfbody->setMetadata("clientId", amf_msg_get($msg, 'clientId'));
+				$amfbody->setMetadata("messageId", amf_msg_get($msg, 'messageId'));
+
+				$GLOBALS['amfphp']['lastMessageId'] = amf_msg_get($msg, 'messageId');
+
+				$methodname = amf_msg_get($msg, 'operation');
+				$classAndPackage = amf_msg_get($msg, 'source');
 				$lpos = strrpos($classAndPackage, ".");
 				if($lpos !== FALSE)
 				{
@@ -70,12 +91,12 @@ function adapterAction (&$amfbody) {
 			}
 			elseif($messageType == "flex.messaging.messages.CommandMessage")
 			{
-				if($body[0]->operation == 5)
+				if(amf_msg_get($msg, 'operation') == 5)
 				{
 					$handled = true;
 					$amfbody->setSpecialHandling("Ping");
-					$amfbody->setMetadata("clientId", $body[0]->clientId);
-					$amfbody->setMetadata("messageId", $body[0]->messageId);
+					$amfbody->setMetadata("clientId", amf_msg_get($msg, 'clientId'));
+					$amfbody->setMetadata("messageId", amf_msg_get($msg, 'messageId'));
 					$amfbody->noExec = true;
 				}
 			}

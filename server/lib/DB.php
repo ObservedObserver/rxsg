@@ -1493,10 +1493,17 @@ static public function getConn(){
                 'dbname' => 'bloodwar',
                 'user' => 'root',
                 'password' => '123456',
-                'host' => 'localhost',
+                'host' => getenv('DB_HOST') ?: 'localhost',
                 'driver' => 'pdo_mysql',
             );
             self::$conn = \Doctrine\DBAL\DriverManager::getConnection($connectionParams, $config);
+            // 地图数据使用 group_concat 拼接（每块100格约1400+字节），
+            // MySQL 默认 group_concat_max_len=1024 会截断数据导致地图黑屏，此处放大到 10MB
+            try {
+                self::$conn->executeQuery('SET SESSION group_concat_max_len = 10485760');
+            } catch (\Exception $e) {
+                // ignore
+            }
 
         }
         return self::$conn;

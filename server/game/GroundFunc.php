@@ -315,9 +315,11 @@ function StartTroop($uid,$cid,$param)
 			throw new Exception($msg);
 		}
 	}
-	if(($worldinfo['type']==0)&&($targetuid > NPC_UID_END)){//检测全民休战
-		$startyear=1327244400;//休战开始
-		$endyear=1327453200;//休战结束
+	if(($worldinfo['type']==0)&&($targetuid > NPC_UID_END)){//检测全民休战（mem_state 113=1启用，114/115为起止时间戳）
+		$bidwaropen=sql_fetch_one_cell("select value from mem_state where state=113");
+		if($bidwaropen==1){
+		$startyear=intval(sql_fetch_one_cell("select value from mem_state where state=114"));//休战开始
+		$endyear=intval(sql_fetch_one_cell("select value from mem_state where state=115"));//休战结束
 		$nowtime=time();
 		if($nowtime>$startyear&&$nowtime<$endyear){
 			$newhour=date("G",$nowtime);
@@ -326,6 +328,7 @@ function StartTroop($uid,$cid,$param)
 					throw new Exception($GLOBALS['year']['bidwar']);
 				}
 			}
+		}
 		}
 	}
 
@@ -454,7 +457,7 @@ function StartTroop($uid,$cid,$param)
 			{
 				throw new Exception($GLOBALS['StartTroop']['capital']);		
 			}
-			else if ($targetcid==225185) //长安暂时不能打
+			else if ($targetcid==225185 && sql_fetch_one_cell("select value from mem_state where state=112")!=1) //长安：mem_state 112=1 时开放
 			{
 				throw new Exception($GLOBALS['StartTroop']['changan']);
 			}
@@ -889,7 +892,9 @@ function StartTroop($uid,$cid,$param)
 	}
 	if ($allcarry+10 < $gold +$food + $wood + $rock +$iron + $foodUse)
 	{
-		throw new Exception($GLOBALS['StartTroop']['army_carry_limit']);
+		$needTotal=$gold+$food+$wood+$rock+$iron+$foodUse;
+		$limitTotal=$allcarry+10;
+		throw new Exception(sprintf($GLOBALS['StartTroop']['army_carry_limit'],number_format($limitTotal),number_format($needTotal),number_format($needTotal-$limitTotal)));
 	}
 
 

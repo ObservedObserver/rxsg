@@ -395,6 +395,9 @@ function pickOne($rows) {
 		foreach ( $rows as $row ) {
 			$rateSum += $row ['rate'];
 		}
+		if ($rateSum <= 0) {
+			return false;
+		}
 		$rate = mt_rand ( 1, $rateSum );
 		$curRateSum = 0;
 		foreach ( $rows as $temprow ) {

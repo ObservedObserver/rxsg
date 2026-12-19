@@ -509,8 +509,11 @@ function HandleUsersRank(){
      sql_query('TRUNCATE TABLE `rank_union`');
      sql_query('insert into rank_union(`uid`,`name`,`leader`,`member`,`prestige`) select n.id,n.name,u.name,n.member,n.prestige from sys_union n,sys_user u where n.leader=u.uid order by n.prestige desc');
      sql_query('update rank_union set famouscity=(select count(c.type) from sys_city c,sys_user u where c.type>0 and rank_union.uid=u.union_id and u.uid=c.uid)');
-     sql_query('TRUNCATE TABLE `sys_union_city`');
-     sql_query('insert into sys_union_city(`unionid`,`count`) select uid,famouscity from rank_union where famouscity>0 order by uid');
+    sql_query('TRUNCATE TABLE `sys_union_city`');
+    sql_query('insert into sys_union_city(`unionid`,`count`) select uid,famouscity from rank_union where famouscity>0 order by uid');
+    // 联盟霸业排行（按占领名城数），数据源为 sys_union_city
+    sql_query('TRUNCATE TABLE `rank_union_city`');
+    sql_query('insert into rank_union_city(`uid`,`name`,`leader`,`member`,`famouscity`,`prestige`) select c.unionid,n.name,u.name,n.member,c.count,n.prestige from sys_union_city c,sys_union n,sys_user u where c.unionid=n.id and n.leader=u.uid order by c.count desc,n.prestige desc');
      //=======将领
      sql_query('TRUNCATE TABLE `rank_hero`');
      sql_query('TRUNCATE TABLE `rank_hero_affairs`');
@@ -888,8 +891,8 @@ function HandleNextTask(){
                    	  //将普通城设置成十常的城池
 					  sql_query("update sys_city set uid = 896 where uid = 895");
 					}else if($shichangshistate==1){//判断十党侍任务是否结束
-					  $shitasknums = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=(maxvalue/2) and tid>15000 and tid <15005");
-					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=maxvalue and tid>15000 and tid <15005");
+					  $shitasknums = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=(`maxvalue`/2) and tid>15000 and tid <15005");
+					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=`maxvalue` and tid>15000 and tid <15005");
                       $shitasknum = count($shitasknums);//每个任务完成50%及以上开启
 					  $shitasknume = count($shitasknumes);//完成所有任务的一半
 					  if($shitasknum==4 || $shitasknume==2){
@@ -931,7 +934,7 @@ function HandleNextTask(){
 		              sql_query("update sys_city_soldier a, sys_city b set sid = sid + 5 where a.cid = b.cid and count > 0 and b.uid = 659 and sid between 23 and 27");
 	                  sql_query("update sys_city_hero set uid = 659 where uid = 896 and cid in (select cid from sys_city where uid = 659)");
 	                }else if($shichangshistate==1){//判断讨伐董卓任务结束没有
-					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=maxvalue");
+					  $shitasknumes = sql_fetch_rows("select tid from dongzhuo_progress where curvalue>=`maxvalue`");
                       $shitasknume = count($shitasknumes);//完成所有任务
 					  if($shitasknume>=46){
 					      sql_query("update mem_state set  value=unix_timestamp() where state=120");//保存结束时间点
@@ -982,13 +985,13 @@ function HandleNextTask(){
 function HandleTaskAutoDonate(){//自动增加史诗任务
       $huangjinvalue=sql_fetch_one_cell("select value from mem_state where state=5");
       if($huangjinvalue==0){
-	      sql_query("update huangjin_progress set  curvalue=curvalue+(maxvalue*0.003)");//增加0.3%
-		  sql_query("update huangjin_progress set  curvalue=maxvalue where curvalue>maxvalue");//防止上限超100%
+	      sql_query("update huangjin_progress set  curvalue=curvalue+(`maxvalue`*0.003)");//增加0.3%
+		  sql_query("update huangjin_progress set  curvalue=`maxvalue` where curvalue>`maxvalue`");//防止上限超100%
 	    }else{
 		  $dongzhuovalue=sql_fetch_one_cell("select value from mem_state where state=7");
 		  if($dongzhuovalue==1 || $dongzhuovalue==2){
-		  	  sql_query("update dongzhuo_progress set  curvalue=curvalue+(maxvalue*0.003) ");
-              sql_query("update dongzhuo_progress set  curvalue=maxvalue where curvalue>maxvalue");	//防止上限超100%		  
+		  	  sql_query("update dongzhuo_progress set  curvalue=curvalue+(`maxvalue`*0.003) ");
+              sql_query("update dongzhuo_progress set  curvalue=`maxvalue` where curvalue>`maxvalue`");	//防止上限超100%		  
 			}
 		}	  
     }

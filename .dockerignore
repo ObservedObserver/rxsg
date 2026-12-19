@@ -1,0 +1,16 @@
+.git
+.idea
+.ua
+.understand-anything
+db_data
+images
+swf
+vendor
+*.swf
+*.swc
+*.swz
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.db

@@ -56,7 +56,7 @@ class MessageException {
 	 */
 	static function throwException ($body, $exception) {
 		$body->responseURI = $body->responseIndex . "/onStatus";
-		$results = $body->getResults();
+		$results = &$body->getResults();
 
 		if($GLOBALS['amfphp']['encoding'] == 'amf3')
 		{

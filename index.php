@@ -48,10 +48,10 @@ var hasProductInstall = DetectFlashVer(6, 0, 65);
 var hasRequestedVersion = DetectFlashVer(requiredMajorVersion, requiredMinorVersion, requiredRevision);
 
 
-// Check to see if a player with Flash Product Install is available and the version does not meet the requirements for playback
-if ( hasProductInstall && hasRequestedVersion ) {
-	// if we've detected an acceptable version
-	// embed the Flash Content SWF when all tests are passed
+// Bypass Flash version detection (modern/domestic browsers report Flash
+// in ways the old DetectFlashVer() does not recognize). Always embed the SWF.
+if ( true ) {
+	// embed the Flash Content SWF directly
 	AC_FL_RunContent(
 			"src", "BloodWar",
 			"width", "1000",

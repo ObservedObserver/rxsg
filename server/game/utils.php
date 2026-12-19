@@ -192,7 +192,7 @@ function sendReportDetail($touid,$type,$title,$origincid,$origincity,$happencid,
 }
 function addCityResources($cid,$wood,$rock,$iron,$food,$gold)
 {
-	sql_query("update mem_city_resource set `wood`=`wood`+'$wood',`rock`=`rock`+'$rock',`iron`=`iron`+'$iron',`food`=`food`+'$food',`gold`=`gold`+'$gold' where `cid`='$cid'");
+	sql_query("update mem_city_resource set `wood`=`wood`+'$wood',`rock`=`rock`+'$rock',`iron`=`iron`+'$iron',`food`=`food`+'$food',`gold`=`gold`+'$gold',`lastupdate`=unix_timestamp() where `cid`='$cid'");//同步重置结算时间，避免下次结算重复计算增长
 }
 function checkCityResource($cid,$wood,$rock,$iron,$food,$gold)
 {
@@ -777,9 +777,9 @@ function getCityBuildingInfo($uid,$cid){
 	//所有的建筑信息
 	//======
 	getBuildingTasks($uid,$cid);//完成成长任务，包括建筑卡0的解决,
-	sql_query("update `sys_building` set `state` = '0',`level` = (`level` - '1') where `state` = '2' and `cid`='$cid' and `state_endtime` <= unix_timestamp()");//建筑拆除一级
+	sql_query("update `sys_building` b, `mem_building_destroying` d set b.`state`='0',b.`level`=d.`level` where b.`id`=d.`id` and b.`state`='2' and b.`cid`='$cid' and b.`state_endtime`<=unix_timestamp()");//按 mem_building_destroying 目标等级结算：普通拆除降一级，彻底拆除置0
+	sql_query("delete b from `sys_building` b, `mem_building_destroying` d where b.`id`=d.`id` and b.`cid`='$cid' and b.`level`='0' and b.`state`='0' and d.`state_endtime`<=unix_timestamp()");//只删除彻底拆除(目标等级0)结算完的建筑，防止误删占领降级等建筑
 	sql_query("delete from mem_building_destroying where `cid`='$cid' and `state_endtime` <= unix_timestamp()");
-	sql_query("delete from sys_building where `cid`='$cid' and `level` ='0' and `state` = '0'");//删除建筑是0的显示
 	
 	//=====
 	$rets = sql_fetch_rows("select b.*,c.name as bname,c.description as buildingDescription,l.description as level_description,l.using_people from cfg_building c,sys_building b left join cfg_building_level l on l.bid=b.bid and l.`level`=b.`level` where b.`cid`='$cid' and c.`bid`=b.`bid`");
@@ -2429,18 +2429,45 @@ function UpdateUsersCityResource($uid,$cid){//资源更新
     $rock_max =floor( 10000 + ($rock_add_base * $tlevel) * 100);
     $iron_add =floor( 100 + ((($iron_add_base * $product_rate) * (1 + ((($iron_add_rate_technic + $city_rate['field_iron_add']) + $city_rate['goods_iron_add']) + $chief_add) / 100)) * $city_rate['iron_rate']) / 100);
     $iron_max =floor( 10000 + ($iron_add_base * $tlevel) * 100);
-	$foods=($city['food']+($food_add-$food_army_use)/225)>0?floor($city['food']+($food_add-$food_army_use)/225):0;
-	$woods=($city['wood'] + $wood_add/225)>$wood_max?floor($city['wood']):floor($city['wood'] + $wood_add/225);
-	$rocks=($city['rock'] + $rock_add/255)>$rock_max?floor($city['rock']):floor($city['rock'] + $rock_add/255);
-	$irons=($city['iron'] + $iron_add/255)>$iron_max?floor($city['iron']):floor($city['iron'] + $iron_add/255);
-	$golds=($city['people']*$city['gold_rate']/10000*$city['tax']-$ciyt['hero_fee'])/225;
-	$golds= ($golds+$city['gold'])>0?floor($golds+$city['gold']):0;
-	sql_query("update mem_city_resource set `food`='{$foods}',`wood`='{$woods}',`rock`='{$rocks}',`iron`='{$irons}',`gold`='{$golds}',`food_add`='{$food_add}',`food_max`='{$food_max}',`wood_add`='{$wood_add}',`wood_max`='{$wood_max}',`rock_add`='{$rock_add}',`rock_max`='{$rock_max}',`iron_add`='{$iron_add}',`iron_max`='{$iron_max}',`changing`='1' where `cid`='{$cid}'");
+	//按 lastupdate 与当前时间的时间差结算资源，保证资源增长与真实时间同步，且不超出上限
+	$now = time();
+	$dt = $now - intval($city['lastupdate']);
+	if ($dt < 0) $dt = 0;
+	$food_gain = $food_add - $food_army_use;
+	updateCityGoldMax($cid);//先刷新金库上限，结算时可直接按上限截断
+	$gold_max_now = sql_fetch_one_cell("select gold_max from mem_city_resource where `cid`='{$cid}'");
+	if (empty($gold_max_now)) $gold_max_now = 0;
+	if ($dt > 0) {
+		$foods = $city['food'] + $food_gain * $dt / 225;
+		if ($food_gain > 0) {
+			$foods = min($foods, $food_max);//产粮为正：涨到上限即停，已超上限则拉回上限
+		} else {
+			$foods = max(0, $foods);//耗粮大于产粮：只减不低0
+		}
+		$woods = min($city['wood'] + $wood_add * $dt / 225, $wood_max);
+		$rocks = min($city['rock'] + $rock_add * $dt / 255, $rock_max);
+		$irons = min($city['iron'] + $iron_add * $dt / 255, $iron_max);
+		$gold_gain = ($city['people'] * $city['gold_rate'] / 10000 * $city['tax'] - ($city['people'] > 0 ? $city['hero_fee'] : 0)) / 225;//无人口(异常城)不扣俸禄，防止金币被吃光
+		$golds = $city['gold'] + $gold_gain * $dt;
+		if ($gold_gain > 0) {
+			//产金为正：正常城涨到上限即停、已超上限则拉回；无官府(gold_max=0)的异常城保持现有金币不清空
+			$golds = min($golds, $gold_max_now > 0 ? $gold_max_now : $city['gold']);
+		} else {
+			$golds = max(0, $golds);
+		}
+		$foods = floor($foods);
+		$woods = floor($woods);
+		$rocks = floor($rocks);
+		$irons = floor($irons);
+		$golds = floor($golds);
+		sql_query("update mem_city_resource set `food`='{$foods}',`wood`='{$woods}',`rock`='{$rocks}',`iron`='{$irons}',`gold`='{$golds}',`food_add`='{$food_add}',`food_max`='{$food_max}',`wood_add`='{$wood_add}',`wood_max`='{$wood_max}',`rock_add`='{$rock_add}',`rock_max`='{$rock_max}',`iron_add`='{$iron_add}',`iron_max`='{$iron_max}',`lastupdate`='{$now}',`changing`='1' where `cid`='{$cid}'");
+	} else {
+		sql_query("update mem_city_resource set `food_add`='{$food_add}',`food_max`='{$food_max}',`wood_add`='{$wood_add}',`wood_max`='{$wood_max}',`rock_add`='{$rock_add}',`rock_max`='{$rock_max}',`iron_add`='{$iron_add}',`iron_max`='{$iron_max}',`changing`='1' where `cid`='{$cid}'");
+	}
     //sql_query("update mem_city_resource set food=case when((food_add-food_army_use)>0) then LEAST(food+(food_add-food_army_use)/225,GREATEST(food,food_max)) else GREATEST(0,food+(food_add-food_army_use)/225) end,wood=LEAST(GREATEST(wood_max,wood),wood+wood_add/255),rock=LEAST(GREATEST(rock_max,rock),rock+rock_add/255),iron=LEAST(GREATEST(iron_max,iron),iron+iron_add/255),gold=case when((people*gold_rate/10000*tax-hero_fee)>0) then LEAST(GREATEST(gold_max,gold),gold+(people*gold_rate*tax/10000-hero_fee)/225) else GREATEST(0,gold+(people*gold_rate*tax/10000-hero_fee)/225) end where exists(select cid from sys_city where uid>1000 and cid=mem_city_resource.cid) and vacation=0 and forbidden=0");
   	//sql_query("update mem_city_resource set food='$foods',wood='$woods',rock='$rocks',iron='$irons',gold='$golds' where cid='$cid'");
   	updateCityPeopleMax($cid);
     updateCityPeopleStable($cid);
-    updateCityGoldMax($cid);
 }
 function throwUsersHeroField($hero){
     $hid = $hero['hid'];
